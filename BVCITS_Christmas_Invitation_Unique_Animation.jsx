@@ -411,13 +411,33 @@ export default function App() {
       className="relative min-h-screen text-slate-50 overflow-x-hidden"
       style={{
         fontFamily: "'Inter', sans-serif",
-        background: 'radial-gradient(circle at top center, #0e4a38 0%, #06261d 45%, #03120e 100%)'
+        background: 'radial-gradient(circle at top center, #0e4a38 0%, #06261d 45%, #03120e 100%)',
+        minHeight: '100svh'
       }}
     >
       {/* Inline Styles for Custom Keyframes & Effects */}
       <style>{`
+        html { -webkit-text-size-adjust: 100%; }
+        button, a, input, select {
+          -webkit-tap-highlight-color: transparent;
+          touch-action: manipulation;
+        }
+
         .font-script { font-family: 'Great Vibes', cursive; }
         .font-serif-title { font-family: 'Playfair Display', serif; }
+        .responsive-title {
+          font-size: clamp(2.35rem, 10.5vw, 3rem);
+          line-height: 1.12;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          *, *::before, *::after {
+            scroll-behavior: auto !important;
+            animation-duration: 0.01ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 0.01ms !important;
+          }
+        }
 
         .glass-panel {
           background: rgba(6, 38, 29, 0.58);
@@ -599,7 +619,7 @@ export default function App() {
           left: 0;
           width: 100%;
           pointer-events: none;
-          z-index: 15;
+          z-index: 5;
           overflow: hidden;
         }
         .santa-sleigh {
@@ -616,6 +636,9 @@ export default function App() {
           opacity: 0.75;
           letter-spacing: 3px;
           animation: twinkle 1.2s infinite alternate;
+        }
+        @media (max-width: 640px) {
+          .santa-track { display: none; }
         }
         @keyframes flyAcross {
           0%   { transform: translateX(-220px); }
@@ -680,12 +703,18 @@ export default function App() {
       </div>
 
       {/* Floating Top Controls */}
-      <div className="fixed top-9 right-4 sm:right-6 z-30 flex items-center gap-2">
+      <div
+        className="fixed z-30 flex items-center gap-2"
+        style={{
+          top: 'calc(env(safe-area-inset-top, 0px) + 0.75rem)',
+          right: 'max(env(safe-area-inset-right, 0px), 1rem)'
+        }}
+      >
         <button
           type="button"
           onClick={toggleMusic}
           title="Toggle Christmas Chime"
-          className="glass-panel px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium text-[#f8e3a3] hover:border-[#f8e3a3] transition flex items-center gap-1.5 cursor-pointer"
+          className="glass-panel min-h-11 min-w-11 px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium text-[#f8e3a3] hover:border-[#f8e3a3] transition flex items-center justify-center gap-1.5 cursor-pointer"
         >
           {musicOn ? <Volume2 className="w-4 h-4" /> : <VolumeX className="w-4 h-4" />}
           <span className="hidden sm:inline">{musicOn ? 'Music On' : 'Music Off'}</span>
@@ -693,7 +722,7 @@ export default function App() {
         <a
           href="./admin.html"
           title="Administrator sign in"
-          className="glass-panel px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium text-[#f8e3a3] hover:border-[#f8e3a3] transition flex items-center gap-1.5 cursor-pointer"
+          className="glass-panel min-h-11 min-w-11 px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium text-[#f8e3a3] hover:border-[#f8e3a3] transition flex items-center justify-center gap-1.5 cursor-pointer"
         >
           <Settings className="w-4 h-4" />
           <span>Admin</span>
@@ -710,7 +739,13 @@ export default function App() {
       )}
 
       {/* Main Content */}
-      <main className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 pt-24 pb-16 min-h-screen flex flex-col justify-center">
+      <main
+        className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 pt-24 pb-16 min-h-screen flex flex-col justify-center"
+        style={{
+          paddingTop: 'max(6rem, calc(env(safe-area-inset-top, 0px) + 5.5rem))',
+          paddingBottom: 'max(4rem, calc(env(safe-area-inset-bottom, 0px) + 3rem))'
+        }}
+      >
         {/* 1. LANDING VIEW */}
         {view === 'landing' && (
           <section className="fade-in">
@@ -720,7 +755,7 @@ export default function App() {
                 <span>Season’s Greetings 2026</span>
                 <span>🎄</span>
               </div>
-              <h1 className="font-script text-5xl sm:text-7xl md:text-8xl text-gold-shimmer leading-tight drop-shadow-lg">
+              <h1 className="font-script responsive-title sm:text-7xl md:text-8xl text-gold-shimmer leading-tight drop-shadow-lg">
                 Christmas Celebration 2026
               </h1>
               <p className="mt-2 font-serif-title text-base sm:text-xl text-[#f8e3a3]/90 tracking-wide">
@@ -747,13 +782,13 @@ export default function App() {
                   value={guestName}
                   onChange={(e) => setGuestName(e.target.value)}
                   placeholder="Your name (e.g., Dr. Sharma, Swaroop)"
-                  className="w-full bg-transparent text-white placeholder-emerald-200/50 text-sm sm:text-base focus:outline-none py-2 pr-3"
+                  className="w-full bg-transparent text-white placeholder-emerald-200/50 text-base sm:text-sm focus:outline-none py-2 pr-3"
                 />
                 {guestName && (
                   <button
                     type="button"
                     onClick={() => setGuestName('')}
-                    className="text-emerald-200/60 hover:text-[#f8e3a3] px-3 text-xs font-medium cursor-pointer"
+                    className="min-h-11 min-w-11 text-emerald-200/60 hover:text-[#f8e3a3] px-3 text-xs font-medium cursor-pointer"
                     title="Clear name"
                   >
                     ✕
@@ -767,7 +802,7 @@ export default function App() {
                   aria-label="Department or Branch"
                   value={selectedDept}
                   onChange={(e) => setSelectedDept(e.target.value)}
-                  className="w-full bg-transparent text-[#f8e3a3] text-sm focus:outline-none py-2 pr-2 cursor-pointer appearance-none"
+                  className="w-full bg-transparent text-[#f8e3a3] text-base sm:text-sm focus:outline-none py-2 pr-2 cursor-pointer appearance-none"
                 >
                   <option value="" disabled className="bg-[#06261d] text-white">
                     Select department
@@ -786,7 +821,7 @@ export default function App() {
                   aria-label="Invitation role"
                   value={selectedRole}
                   onChange={(e) => setSelectedRole(e.target.value)}
-                  className="w-full bg-transparent text-[#f8e3a3] text-sm focus:outline-none py-2 pr-2 cursor-pointer appearance-none"
+                  className="w-full bg-transparent text-[#f8e3a3] text-base sm:text-sm focus:outline-none py-2 pr-2 cursor-pointer appearance-none"
                 >
                   <option value="" disabled className="bg-[#06261d] text-white">
                     Select role
@@ -865,7 +900,7 @@ export default function App() {
             <button
               type="button"
               onClick={backToRoles}
-              className="mb-5 inline-flex items-center gap-2 text-sm text-[#f8e3a3]/85 hover:text-[#f8e3a3] transition cursor-pointer"
+              className="mb-5 min-h-11 inline-flex items-center gap-2 text-sm text-[#f8e3a3]/85 hover:text-[#f8e3a3] transition cursor-pointer"
             >
               <ArrowLeft className="w-4 h-4" />
               <span>Back to Role Selection</span>
