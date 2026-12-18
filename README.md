@@ -24,8 +24,10 @@ updated for all visitors by the authenticated administrator dashboard.
 
 The Worker restricts browser API access to this GitHub Pages origin, stores
 shared event settings in KV, requires a short-lived authenticated session for
-updates, and limits repeated sign-in attempts. Never commit Cloudflare secrets
-or the generated admin password.
+updates, hashes passwords with PBKDF2, and limits repeated sign-in attempts.
+Never commit Cloudflare secrets or the generated admin password. To rotate the
+password, pipe it to `node scripts/provision-admin.js --rotate` from `worker/`;
+the script stores only a salted hash in Cloudflare.
 
 ## Local API tests
 

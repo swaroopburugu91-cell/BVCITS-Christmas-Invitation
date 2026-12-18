@@ -6,6 +6,7 @@ const DEFAULT_EVENT = {
 const SESSION_TTL_SECONDS = 8 * 60 * 60;
 const LOGIN_ATTEMPT_TTL_SECONDS = 15 * 60;
 const MAX_LOGIN_ATTEMPTS = 5;
+const PASSWORD_ITERATIONS = 100000;
 const encoder = new TextEncoder();
 
 function response(status, payload, corsHeaders) {
@@ -48,7 +49,12 @@ async function sha256(value) {
 }
 
 export async function derivePasswordHash(password, salt) {
-  const digest = await crypto.subtle.digest('SHA-256', encoder.encode(`${salt}:${password}`));
+  const key = await crypto.subtle.importKey('raw', encoder.encode(password), 'PBKDF2', false, ['deriveBits']);
+  const digest = await crypto.subtle.deriveBits(
+    { name: 'PBKDF2', salt: encoder.encode(salt), iterations: PASSWORD_ITERATIONS, hash: 'SHA-256' },
+    key,
+    256
+  );
   return [...new Uint8Array(digest)].map((byte) => byte.toString(16).padStart(2, '0')).join('');
 }
 
@@ -71,7 +77,8 @@ async function authorize(request, env) {
   const match = /^Bearer ([A-Za-z0-9_-]{40,50})$/.exec(authorization);
   if (!match) return false;
   const key = `session:${await sha256(match[1])}`;
-  return Boolean(await env.EVENTS.get(key));
+  const sessionSalt = await env.EVENTS.get(key);
+  return Boolean(sessionSalt && constantTimeEqual(sessionSalt, env.ADMIN_PASSWORD_SALT));
 }
 
 function validDateTime(value) {
@@ -132,7 +139,7 @@ export default {
 
       await env.EVENTS.delete(attemptsKey);
       const token = randomToken();
-      await env.EVENTS.put(`session:${await sha256(token)}`, 'admin', {
+      await env.EVENTS.put(`session:${await sha256(token)}`, env.ADMIN_PASSWORD_SALT, {
         expirationTtl: SESSION_TTL_SECONDS
       });
       return response(200, { token, expiresIn: SESSION_TTL_SECONDS }, corsHeaders);

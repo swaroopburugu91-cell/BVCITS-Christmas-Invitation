@@ -115,3 +115,14 @@ test('rejects invalid dates and origins', async () => {
   }), env);
   assert.equal(untrustedOrigin.status, 403);
 });
+
+test('changing the password salt revokes existing administrator sessions', async () => {
+  const login = await handler.fetch(request('/api/login', {
+    method: 'POST',
+    body: { username: 'admin', password }
+  }), env);
+  const { token } = await login.json();
+  env.ADMIN_PASSWORD_SALT = 'rotated-salt';
+  const oldSession = await handler.fetch(request('/api/session', { token }), env);
+  assert.equal(oldSession.status, 401);
+});
