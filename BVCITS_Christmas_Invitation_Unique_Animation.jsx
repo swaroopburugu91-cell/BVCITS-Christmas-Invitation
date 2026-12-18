@@ -22,7 +22,7 @@ import {
 
 // ---------- Default Event Configuration ----------
 const DEFAULT_EVENT = {
-  isoDateTime: '2026-12-24T14:00',
+  isoDateTime: '2026-12-22T14:00',
   venue: 'BVCITS Main Auditorium / Campus Grounds, Amalapuram'
 };
 
@@ -121,7 +121,16 @@ const ROLE_DATA = {
 function loadEventConfig() {
   try {
     const saved = localStorage.getItem('bvcits_xmas_event_all');
-    return saved ? JSON.parse(saved) : { ...DEFAULT_EVENT };
+    if (!saved) return { ...DEFAULT_EVENT };
+    const savedConfig = JSON.parse(saved);
+    return {
+      ...DEFAULT_EVENT,
+      ...savedConfig,
+      isoDateTime:
+        savedConfig.isoDateTime === '2026-12-24T14:00'
+          ? DEFAULT_EVENT.isoDateTime
+          : savedConfig.isoDateTime
+    };
   } catch {
     return { ...DEFAULT_EVENT };
   }
@@ -358,7 +367,7 @@ export default function App() {
   const dtObj = new Date(eventConfig.isoDateTime);
   const displayDate = !isNaN(dtObj.getTime())
     ? dtObj.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })
-    : 'Dec 24, 2026';
+    : 'Dec 22, 2026';
   const displayTime = !isNaN(dtObj.getTime())
     ? dtObj.toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit', hour12: true }) + ' IST'
     : '2:00 PM IST';
@@ -366,7 +375,7 @@ export default function App() {
   const copyShareMessage = () => {
     const fullDate = !isNaN(dtObj.getTime())
       ? dtObj.toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })
-      : '24 December 2026';
+      : '22 December 2026';
     const deptLine =
       selectedDept && selectedDept !== 'ALL DEPARTMENTS'
         ? `\n🎓 Department: ${selectedDept}`
