@@ -17,8 +17,8 @@ updated for all visitors by the authenticated administrator dashboard.
    `REPLACE_WITH_CLOUDFLARE_KV_NAMESPACE_ID`.
 5. Deploy the API from `worker/` with `npm run deploy`.
 6. From `worker/`, run `npm run provision-admin`. It creates an administrator
-   ID and strong temporary password, stores only the username and password hash
-   as Cloudflare secrets, and prints the credentials once.
+   ID and strong initial password, stores the username, random salt, and
+   password hash as Cloudflare secrets, and prints the credentials once.
 7. Set `window.BVCITS_API_URL` in `public-config.js` to the Worker URL shown by
    Wrangler, then push the site files to GitHub Pages.
 

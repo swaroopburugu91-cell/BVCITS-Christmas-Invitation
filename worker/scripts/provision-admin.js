@@ -30,5 +30,5 @@ await putSecret('ADMIN_PASSWORD_SALT', salt);
 await putSecret('ADMIN_PASSWORD_HASH', passwordHash);
 
 console.log(`Administrator ID: ${username}`);
-console.log(`Temporary password: ${password}`);
+console.log(`Initial password: ${password}`);
 console.log('Save this password now. It is not stored in the repository.');

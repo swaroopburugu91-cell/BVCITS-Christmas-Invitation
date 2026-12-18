@@ -39,6 +39,7 @@
     sessionStorage.removeItem(tokenKey);
     dashboardPanel.hidden = true;
     loginPanel.hidden = false;
+    setStatus('', '');
   }
 
   async function showDashboard() {
