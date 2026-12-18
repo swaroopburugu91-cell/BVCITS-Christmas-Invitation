@@ -3,9 +3,7 @@ import {
   User,
   GraduationCap,
   Crown,
-  Gift,
   ChevronDown,
-  ArrowRight,
   ArrowLeft,
   Settings,
   Volume2,
@@ -187,8 +185,9 @@ export default function App() {
   const [view, setView] = useState('landing'); // 'landing' | 'envelope' | 'invitation'
   const [envelopeOpen, setEnvelopeOpen] = useState(false);
   const [currentRole, setCurrentRole] = useState('hod');
+  const [selectedRole, setSelectedRole] = useState('');
   const [guestName, setGuestName] = useState('');
-  const [selectedDept, setSelectedDept] = useState('ALL DEPARTMENTS');
+  const [selectedDept, setSelectedDept] = useState('');
   const [eventConfig, setEventConfig] = useState({ ...DEFAULT_EVENT });
   const [eventConfigUnavailable, setEventConfigUnavailable] = useState(false);
   const [countdown, setCountdown] = useState({ days: '00', hours: '00', mins: '00', secs: '00' });
@@ -406,12 +405,6 @@ export default function App() {
 
   const roleData = ROLE_DATA[currentRole];
   const isConfirmed = rsvpMap[currentRole];
-
-  const getRoleIcon = (roleKey) => {
-    if (roleKey === 'hod') return <Crown className="w-8 h-8" />;
-    if (roleKey === 'faculty') return <GraduationCap className="w-8 h-8" />;
-    return <Gift className="w-8 h-8" />;
-  };
 
   return (
     <div
@@ -740,13 +733,12 @@ export default function App() {
                 College-Wide Christmas Celebration 2026 — All Departments United
               </p>
               <p className="mt-3 text-sm sm:text-base text-emerald-100/75 max-w-xl mx-auto leading-relaxed">
-                Enter your name, optionally choose your department, and select your role below to
-                unseal your personalized festive invitation.
+                Choose your department and role, then open your personalized festive invitation.
               </p>
             </div>
 
-            {/* Name & Department Inputs */}
-            <div className="max-w-2xl mx-auto mb-10 flex flex-col sm:flex-row gap-3">
+            {/* Invitation Details */}
+            <div className="max-w-5xl mx-auto mb-7 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
               <div className="relative flex-1 flex items-center glass-panel rounded-full p-1.5 pl-5 focus-within:border-[#f8e3a3] transition-colors">
                 <User className="w-5 h-5 text-[#d4af37] shrink-0 mr-3" />
                 <input
@@ -769,7 +761,7 @@ export default function App() {
                 )}
               </div>
 
-              <div className="relative flex items-center glass-panel rounded-full p-1.5 pl-4 pr-3 sm:w-60 focus-within:border-[#f8e3a3] transition-colors">
+              <div className="relative flex items-center glass-panel rounded-full p-1.5 pl-4 pr-3 focus-within:border-[#f8e3a3] transition-colors">
                 <GraduationCap className="w-4 h-4 text-[#d4af37] shrink-0 mr-2.5" />
                 <select
                   aria-label="Department or Branch"
@@ -777,6 +769,9 @@ export default function App() {
                   onChange={(e) => setSelectedDept(e.target.value)}
                   className="w-full bg-transparent text-[#f8e3a3] text-sm focus:outline-none py-2 pr-2 cursor-pointer appearance-none"
                 >
+                  <option value="" disabled className="bg-[#06261d] text-white">
+                    Select department
+                  </option>
                   {DEPARTMENTS.map((dept) => (
                     <option key={dept} value={dept} className="bg-[#06261d] text-white">
                       {dept}
@@ -785,39 +780,36 @@ export default function App() {
                 </select>
                 <ChevronDown className="w-4 h-4 text-[#d4af37] pointer-events-none shrink-0" />
               </div>
+              <div className="relative flex items-center glass-panel rounded-full p-1.5 pl-4 pr-3 focus-within:border-[#f8e3a3] transition-colors">
+                <Crown className="w-4 h-4 text-[#d4af37] shrink-0 mr-2.5" />
+                <select
+                  aria-label="Invitation role"
+                  value={selectedRole}
+                  onChange={(e) => setSelectedRole(e.target.value)}
+                  className="w-full bg-transparent text-[#f8e3a3] text-sm focus:outline-none py-2 pr-2 cursor-pointer appearance-none"
+                >
+                  <option value="" disabled className="bg-[#06261d] text-white">
+                    Select role
+                  </option>
+                  {Object.entries(ROLE_DATA).map(([role, item]) => (
+                    <option key={role} value={role} className="bg-[#06261d] text-white">
+                      {item.title}
+                    </option>
+                  ))}
+                </select>
+                <ChevronDown className="w-4 h-4 text-[#d4af37] pointer-events-none shrink-0" />
+              </div>
             </div>
 
-            {/* Role Cards Grid */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-7 max-w-5xl mx-auto">
-              {Object.entries(ROLE_DATA).map(([key, item]) => (
-                <button
-                  key={key}
-                  type="button"
-                  onClick={() => openEnvelope(key)}
-                  className={`role-card group text-left rounded-3xl p-7 sm:p-8 relative overflow-hidden border cursor-pointer ${item.cardBg}`}
-                >
-                  <div
-                    className={`w-14 h-14 rounded-2xl bg-gradient-to-br flex items-center justify-center shadow-lg mb-5 group-hover:scale-110 transition-transform ${item.iconBg}`}
-                  >
-                    {getRoleIcon(key)}
-                  </div>
-                  <span
-                    className={`inline-block text-[11px] font-bold tracking-widest uppercase px-3 py-1 rounded-full border mb-3 ${item.badgeClass}`}
-                  >
-                    {item.cardBadge}
-                  </span>
-                  <h2 className="font-serif-title text-2xl font-bold text-white mb-2">
-                    {item.title}
-                  </h2>
-                  <p className="text-sm text-emerald-50/80 leading-relaxed mb-6">
-                    {item.shortDesc}
-                  </p>
-                  <div className="flex items-center gap-2 text-[#f8e3a3] font-semibold text-sm group-hover:translate-x-1 transition-transform">
-                    <span>{item.cta}</span>
-                    <ArrowRight className="w-4 h-4" />
-                  </div>
-                </button>
-              ))}
+            <div className="flex justify-center mb-10">
+              <button
+                type="button"
+                onClick={() => openEnvelope(selectedRole)}
+                disabled={!selectedDept || !selectedRole}
+                className="px-8 py-3.5 rounded-full bg-gradient-to-r from-[#f8e3a3] via-[#d4af37] to-[#9e7b18] text-[#4d0f1a] font-bold text-base shadow-lg hover:brightness-110 transition disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+              >
+                Get Invitation
+              </button>
             </div>
 
             {/* Countdown Strip */}
