@@ -17,7 +17,7 @@
   <div id="root"></div>
   <script>
     async function loadPreview() {
-      const response = await fetch('./BVCITS_Christmas_Invitation_Unique_Animation.jsx');
+      const response = await fetch('./BVCITS_Christmas_Invitation_Unique_Animation.jsx', { cache: 'no-cache' });
       if (!response.ok) throw new Error(`Preview source unavailable: ${response.status}`);
       let source = await response.text();
       const sourceStart = source.indexOf('const DEFAULT_EVENT');
