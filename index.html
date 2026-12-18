@@ -32,13 +32,13 @@
         'Sparkles','Calendar','Clock','MapPin'
       ];
       const iconSymbols = {
-        User: '👤', GraduationCap: '🎓', Crown: '♛', Gift: '🎁', ChevronDown: '⌄',
+        User: '👤', GraduationCap: '🎓', Crown: '👑', Gift: '🎁', ChevronDown: '⌄',
         ArrowRight: '→', ArrowLeft: '←', Settings: '⚙', Volume2: '🔊', VolumeX: '🔇',
         Copy: '⧉', PartyPopper: '🎉', CheckCircle2: '✓', X: '×', Sparkles: '✦',
         Calendar: '▣', Clock: '◷', MapPin: '⌖'
       };
       const iconBindings = iconNames.map(name =>
-        `const ${name} = (props) => React.createElement('span', {...props, style:{display:'inline-block',lineHeight:1,...props.style}}, ${JSON.stringify(iconSymbols[name])});`
+        `const ${name} = (props) => React.createElement('span', {...props, style:{display:'inline-flex',alignItems:'center',justifyContent:'center',lineHeight:1,fontSize:/\\bw-8\\b/.test(props.className || '') ? '30px' : undefined,...props.style}}, ${JSON.stringify(iconSymbols[name])});`
       ).join('\n');
       const transformed = Babel.transform(
         `(() => {\nconst { useState, useEffect, useRef } = React;\n${iconBindings}\n${source}\nreturn App;\n})()`,
