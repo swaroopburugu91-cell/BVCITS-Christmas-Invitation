@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>BVCITS Christmas Invitation Preview</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <style>
+    body { margin: 0; }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+  <script>
+    async function loadPreview() {
+      const response = await fetch('./BVCITS_Christmas_Invitation_Unique_Animation.jsx');
+      if (!response.ok) throw new Error(`Preview source unavailable: ${response.status}`);
+      let source = await response.text();
+      const sourceStart = source.indexOf('const DEFAULT_EVENT');
+      source = sourceStart >= 0 ? source.slice(sourceStart) : source;
+      source = source.replace(/export\s+default\s+function\s+App/, 'function App');
+      if (source.startsWith('import ') || /\bimport\s/.test(source)) {
+        throw new Error('Import statements were not removed from preview source');
+      }
+
+      const iconNames = [
+        'User','GraduationCap','Crown','Gift','ChevronDown','ArrowRight','ArrowLeft',
+        'Settings','Volume2','VolumeX','Copy','PartyPopper','CheckCircle2','X',
+        'Sparkles','Calendar','Clock','MapPin'
+      ];
+      const iconSymbols = {
+        User: '👤', GraduationCap: '🎓', Crown: '♛', Gift: '🎁', ChevronDown: '⌄',
+        ArrowRight: '→', ArrowLeft: '←', Settings: '⚙', Volume2: '🔊', VolumeX: '🔇',
+        Copy: '⧉', PartyPopper: '🎉', CheckCircle2: '✓', X: '×', Sparkles: '✦',
+        Calendar: '▣', Clock: '◷', MapPin: '⌖'
+      };
+      const iconBindings = iconNames.map(name =>
+        `const ${name} = (props) => React.createElement('span', {...props, style:{display:'inline-block',lineHeight:1,...props.style}}, ${JSON.stringify(iconSymbols[name])});`
+      ).join('\n');
+      const transformed = Babel.transform(
+        `(() => {\nconst { useState, useEffect, useRef } = React;\n${iconBindings}\n${source}\nreturn App;\n})()`,
+        { presets: [['react', { runtime: 'classic' }]], sourceType: 'script' }
+      ).code;
+
+      const App = new Function('React', `return ${transformed.replace(/;\s*$/, '')}`)(React);
+      ReactDOM.createRoot(document.getElementById('root')).render(React.createElement(App));
+    }
+
+    loadPreview().catch(error => {
+      document.body.innerHTML = `<pre style="color:white;background:#4d0f1a;padding:24px">${error.stack || error.message}</pre>`;
+    });
+  </script>
+</body>
+</html>
