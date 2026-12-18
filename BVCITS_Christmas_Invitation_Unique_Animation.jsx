@@ -13,7 +13,6 @@ import {
   Copy,
   PartyPopper,
   CheckCircle2,
-  X,
   Sparkles,
   Calendar,
   Clock,
@@ -118,24 +117,6 @@ const ROLE_DATA = {
   }
 };
 
-function loadEventConfig() {
-  try {
-    const saved = localStorage.getItem('bvcits_xmas_event_all');
-    if (!saved) return { ...DEFAULT_EVENT };
-    const savedConfig = JSON.parse(saved);
-    return {
-      ...DEFAULT_EVENT,
-      ...savedConfig,
-      isoDateTime:
-        savedConfig.isoDateTime === '2026-12-24T14:00'
-          ? DEFAULT_EVENT.isoDateTime
-          : savedConfig.isoDateTime
-    };
-  } catch {
-    return { ...DEFAULT_EVENT };
-  }
-}
-
 // ---------- Snowfall Canvas Component ----------
 function SnowCanvas() {
   const canvasRef = useRef(null);
@@ -208,7 +189,8 @@ export default function App() {
   const [currentRole, setCurrentRole] = useState('hod');
   const [guestName, setGuestName] = useState('');
   const [selectedDept, setSelectedDept] = useState('ALL DEPARTMENTS');
-  const [eventConfig, setEventConfig] = useState(loadEventConfig);
+  const [eventConfig, setEventConfig] = useState({ ...DEFAULT_EVENT });
+  const [eventConfigUnavailable, setEventConfigUnavailable] = useState(false);
   const [countdown, setCountdown] = useState({ days: '00', hours: '00', mins: '00', secs: '00' });
   const [rsvpMap, setRsvpMap] = useState(() => {
     try {
@@ -221,9 +203,6 @@ export default function App() {
       return { hod: false, faculty: false, student: false };
     }
   });
-  const [settingsOpen, setSettingsOpen] = useState(false);
-  const [formDateTime, setFormDateTime] = useState(eventConfig.isoDateTime);
-  const [formVenue, setFormVenue] = useState(eventConfig.venue);
   const [musicOn, setMusicOn] = useState(false);
   const [toast, setToast] = useState(null);
   const [magicReveal, setMagicReveal] = useState(false);
@@ -241,6 +220,34 @@ export default function App() {
     document.head.appendChild(link);
     return () => {
       document.head.removeChild(link);
+    };
+  }, []);
+
+  useEffect(() => {
+    const apiBase = (window.BVCITS_API_URL || '').replace(/\/$/, '');
+    if (!apiBase || apiBase.includes('REPLACE_WITH_WORKER_URL')) return undefined;
+    let active = true;
+
+    fetch(`${apiBase}/api/config`)
+      .then(async (response) => {
+        if (!response.ok) throw new Error('Unable to load event details.');
+        const config = await response.json();
+        if (typeof config.isoDateTime !== 'string' || typeof config.venue !== 'string') {
+          throw new Error('Invalid event details received.');
+        }
+        return config;
+      })
+      .then((config) => {
+        if (!active) return;
+        setEventConfig(config);
+        setEventConfigUnavailable(false);
+      })
+      .catch(() => {
+        if (active) setEventConfigUnavailable(true);
+      });
+
+    return () => {
+      active = false;
     };
   }, []);
 
@@ -395,32 +402,6 @@ export default function App() {
       showToast('Unable to copy automatically.');
     }
     ta.remove();
-  };
-
-  const openSettingsModal = () => {
-    setFormDateTime(eventConfig.isoDateTime);
-    setFormVenue(eventConfig.venue);
-    setSettingsOpen(true);
-  };
-
-  const saveSettings = (e) => {
-    e.preventDefault();
-    const updated = {
-      isoDateTime: formDateTime,
-      venue: formVenue.trim() || DEFAULT_EVENT.venue
-    };
-    setEventConfig(updated);
-    localStorage.setItem('bvcits_xmas_event_all', JSON.stringify(updated));
-    setSettingsOpen(false);
-    showToast('Event details updated!');
-  };
-
-  const resetSettings = () => {
-    setEventConfig({ ...DEFAULT_EVENT });
-    setFormDateTime(DEFAULT_EVENT.isoDateTime);
-    setFormVenue(DEFAULT_EVENT.venue);
-    localStorage.removeItem('bvcits_xmas_event_all');
-    showToast('Event details reset to default.');
   };
 
   const roleData = ROLE_DATA[currentRole];
@@ -716,16 +697,24 @@ export default function App() {
           {musicOn ? <Volume2 className="w-4 h-4" /> : <VolumeX className="w-4 h-4" />}
           <span className="hidden sm:inline">{musicOn ? 'Music On' : 'Music Off'}</span>
         </button>
-        <button
-          type="button"
-          onClick={openSettingsModal}
-          title="Customize Event Details"
+        <a
+          href="./admin.html"
+          title="Administrator sign in"
           className="glass-panel px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium text-[#f8e3a3] hover:border-[#f8e3a3] transition flex items-center gap-1.5 cursor-pointer"
         >
           <Settings className="w-4 h-4" />
-          <span className="hidden sm:inline">Customize</span>
-        </button>
+          <span>Admin</span>
+        </a>
       </div>
+
+      {eventConfigUnavailable && (
+        <p
+          role="alert"
+          className="fixed top-20 left-1/2 -translate-x-1/2 z-30 rounded-full border border-rose-300/50 bg-[#4d0f1a]/95 px-4 py-2 text-center text-xs text-rose-100 shadow-lg"
+        >
+          Live event details are unavailable; the displayed date and venue may be outdated.
+        </p>
+      )}
 
       {/* Main Content */}
       <main className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 pt-24 pb-16 min-h-screen flex flex-col justify-center">
@@ -1005,68 +994,6 @@ export default function App() {
           </section>
         )}
       </main>
-
-      {/* Customize Event Modal */}
-      {settingsOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
-          <div className="glass-panel rounded-3xl p-6 sm:p-8 max-w-md w-full border border-[#d4af37]/50">
-            <div className="flex items-center justify-between mb-5">
-              <h3 className="font-serif-title text-xl font-bold text-[#f8e3a3]">
-                Customize Event Details
-              </h3>
-              <button
-                type="button"
-                onClick={() => setSettingsOpen(false)}
-                className="text-emerald-200/70 hover:text-white cursor-pointer"
-              >
-                <X className="w-5 h-5" />
-              </button>
-            </div>
-            <form onSubmit={saveSettings} className="space-y-4">
-              <div>
-                <label className="block text-xs uppercase tracking-wider text-[#f8e3a3]/80 mb-1.5">
-                  Date &amp; Time
-                </label>
-                <input
-                  type="datetime-local"
-                  required
-                  value={formDateTime}
-                  onChange={(e) => setFormDateTime(e.target.value)}
-                  className="w-full rounded-xl bg-black/35 border border-[#d4af37]/35 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-[#f8e3a3]"
-                />
-              </div>
-              <div>
-                <label className="block text-xs uppercase tracking-wider text-[#f8e3a3]/80 mb-1.5">
-                  Venue
-                </label>
-                <input
-                  type="text"
-                  required
-                  value={formVenue}
-                  onChange={(e) => setFormVenue(e.target.value)}
-                  placeholder="BVCITS Main Auditorium / Campus Grounds, Amalapuram"
-                  className="w-full rounded-xl bg-black/35 border border-[#d4af37]/35 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-[#f8e3a3]"
-                />
-              </div>
-              <div className="flex items-center justify-between pt-2 gap-3">
-                <button
-                  type="button"
-                  onClick={resetSettings}
-                  className="text-xs text-rose-200/80 hover:text-rose-100 underline cursor-pointer"
-                >
-                  Reset Default
-                </button>
-                <button
-                  type="submit"
-                  className="px-5 py-2.5 rounded-full bg-[#d4af37] text-[#4d0f1a] font-bold text-sm hover:bg-[#f8e3a3] transition cursor-pointer"
-                >
-                  Save Changes
-                </button>
-              </div>
-            </form>
-          </div>
-        </div>
-      )}
 
       {/* Toast Notification */}
       {toast && (

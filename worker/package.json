@@ -1,0 +1,13 @@
+{
+  "name": "bvcits-event-admin-worker",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test src/index.test.js",
+    "deploy": "wrangler deploy",
+    "provision-admin": "node scripts/provision-admin.js"
+  },
+  "devDependencies": {
+    "wrangler": "^4.176.0"
+  }
+}

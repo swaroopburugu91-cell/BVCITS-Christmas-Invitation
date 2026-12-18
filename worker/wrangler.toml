@@ -1,0 +1,11 @@
+name = "bvcits-event-admin"
+main = "src/index.js"
+compatibility_date = "2026-12-18"
+workers_dev = true
+
+[vars]
+ALLOWED_ORIGIN = "https://swaroopburugu91-cell.github.io"
+
+[[kv_namespaces]]
+binding = "EVENTS"
+id = "b1e15737fc2a40f6b87b36dfa3cff2af"
