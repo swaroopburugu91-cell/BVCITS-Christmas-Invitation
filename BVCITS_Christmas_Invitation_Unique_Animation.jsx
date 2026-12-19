@@ -342,10 +342,10 @@ export default function App() {
     return () => clearInterval(id);
   }, [eventConfig.isoDateTime]);
 
-  // Cleanup music interval on unmount
+  // Cleanup the music scheduler on unmount
   useEffect(() => {
     return () => {
-      if (musicTimerRef.current) clearInterval(musicTimerRef.current);
+      if (musicTimerRef.current) clearTimeout(musicTimerRef.current);
       if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
     };
   }, []);
@@ -356,10 +356,10 @@ export default function App() {
     toastTimerRef.current = setTimeout(() => setToast(null), 2800);
   };
 
-  // Toggle Web Audio API Music-Box Chime
-  const toggleMusic = () => {
+  // Toggle an instrumental Jingle Bells arrangement using Web Audio.
+  const toggleMusic = async () => {
     if (musicOn) {
-      clearInterval(musicTimerRef.current);
+      clearTimeout(musicTimerRef.current);
       musicTimerRef.current = null;
       setMusicOn(false);
       return;
@@ -369,28 +369,59 @@ export default function App() {
         audioCtxRef.current = new (window.AudioContext || window.webkitAudioContext)();
       }
       const ctx = audioCtxRef.current;
-      const notes = [659.25, 659.25, 659.25, 0, 659.25, 659.25, 659.25, 0, 659.25, 783.99, 523.25, 587.33, 659.25, 0];
+      const melody = [
+        [659.25, 1], [659.25, 1], [659.25, 2],
+        [659.25, 1], [659.25, 1], [659.25, 2],
+        [659.25, 1], [783.99, 1], [523.25, 1.5], [587.33, 0.5], [659.25, 3],
+        [698.46, 1], [698.46, 1], [698.46, 1], [698.46, 1],
+        [698.46, 1], [659.25, 1], [659.25, 1], [659.25, 0.5], [659.25, 0.5],
+        [587.33, 1], [587.33, 1], [659.25, 1], [587.33, 1], [783.99, 2],
+        [0, 1]
+      ];
+      const beatSeconds = 0.3;
       let step = 0;
 
-      musicTimerRef.current = setInterval(() => {
-        const freq = notes[step % notes.length];
-        if (freq > 0) {
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          osc.type = 'sine';
-          osc.frequency.value = freq;
-          gain.gain.setValueAtTime(0.05, ctx.currentTime);
-          gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.35);
-          osc.connect(gain);
-          gain.connect(ctx.destination);
-          osc.start();
-          osc.stop(ctx.currentTime + 0.36);
+      const playNextNote = () => {
+        const [frequency, beats] = melody[step % melody.length];
+        const noteDuration = beats * beatSeconds;
+
+        if (frequency > 0) {
+          const now = ctx.currentTime;
+          const voices = [
+            { type: 'triangle', frequency, volume: 0.035 },
+            { type: 'sine', frequency: frequency * 2.01, volume: 0.008 }
+          ];
+
+          voices.forEach((voice) => {
+            const oscillator = ctx.createOscillator();
+            const gain = ctx.createGain();
+            oscillator.type = voice.type;
+            oscillator.frequency.setValueAtTime(voice.frequency, now);
+            gain.gain.setValueAtTime(voice.volume, now);
+            gain.gain.exponentialRampToValueAtTime(
+              0.0001,
+              now + Math.min(noteDuration * 0.9, 0.55)
+            );
+            oscillator.connect(gain);
+            gain.connect(ctx.destination);
+            oscillator.start(now);
+            oscillator.stop(now + Math.min(noteDuration, 0.6));
+          });
         }
+
         step++;
-      }, 380);
+        musicTimerRef.current = window.setTimeout(playNextNote, noteDuration * 1000);
+      };
+
+      if (ctx.state === 'suspended') await ctx.resume();
+      playNextNote();
       setMusicOn(true);
-    } catch {
-      showToast('Audio not supported in this browser.');
+    } catch (error) {
+      showToast(
+        error instanceof Error
+          ? `Unable to play music: ${error.message}`
+          : 'Unable to play music in this browser.'
+      );
     }
   };
 
@@ -869,7 +900,8 @@ export default function App() {
         <button
           type="button"
           onClick={toggleMusic}
-          title="Toggle Christmas Chime"
+          title="Toggle Jingle Bells"
+          aria-label={musicOn ? 'Turn Jingle Bells off' : 'Play Jingle Bells'}
           className="glass-panel min-h-11 min-w-11 px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium text-[#f8e3a3] hover:border-[#f8e3a3] transition flex items-center justify-center gap-1.5 cursor-pointer"
         >
           {musicOn ? <Volume2 className="w-4 h-4" /> : <VolumeX className="w-4 h-4" />}
