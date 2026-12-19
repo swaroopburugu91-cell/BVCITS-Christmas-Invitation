@@ -1781,21 +1781,6 @@ body.motion-on .invitation-card.tilt-active::after {
     background-attachment: scroll;
   }
 
-  #snow-canvas,
-  #stardust-canvas {
-    z-index: 38;
-  }
-
-  .santa-track,
-  .santa-walker {
-    -webkit-transform-style: preserve-3d;
-    transform-style: preserve-3d;
-  }
-
-  .top-controls {
-    z-index: 60;
-  }
-
   .pill-field input,
   .pill-field select,
   .field input,
@@ -2314,7 +2299,6 @@ body.motion-on .invitation-card.tilt-active::after {
   let audioCtx = null;
   let musicTimer = null;
   let musicPlaying = false;
-  let orientationPermissionRequested = false;
 
   // Motion state
   let targetNX = 0;
@@ -3108,35 +3092,12 @@ body.motion-on .invitation-card.tilt-active::after {
 
   window.addEventListener('pointermove', (e) => onPointerMove(e.clientX, e.clientY), { passive: true });
   window.addEventListener(
-    'pointerdown',
-    (e) => {
-      if (e.pointerType === 'touch') onPointerMove(e.clientX, e.clientY);
-    },
-    { passive: true }
-  );
-  window.addEventListener(
     'touchmove',
     (e) => {
       if (e.touches && e.touches[0]) onPointerMove(e.touches[0].clientX, e.touches[0].clientY);
     },
     { passive: true }
   );
-
-  async function requestMobileOrientationPermission() {
-    if (
-      orientationPermissionRequested ||
-      typeof DeviceOrientationEvent === 'undefined' ||
-      typeof DeviceOrientationEvent.requestPermission !== 'function'
-    ) {
-      return;
-    }
-    orientationPermissionRequested = true;
-    try {
-      await DeviceOrientationEvent.requestPermission();
-    } catch {
-      // Touch and pointer motion remain available after permission is denied.
-    }
-  }
 
   // Gyroscope tilt snow + motion on phones
   window.addEventListener(
@@ -3416,7 +3377,6 @@ body.motion-on .invitation-card.tilt-active::after {
 
   // Unlock Web Audio gracefully on first iOS/Android tap
   function unlockAudioOnce() {
-    if (motionEnabled) requestMobileOrientationPermission();
     if (audioCtx && audioCtx.state === 'suspended') {
       audioCtx.resume().catch(() => {});
     }
@@ -3467,10 +3427,6 @@ body.motion-on .invitation-card.tilt-active::after {
 
   validateFormState();
   updateCountdown();
-  document.body.classList.add(
-    'is-mobile',
-    ...(window.matchMedia('(pointer: coarse)').matches ? ['coarse-pointer'] : [])
-  );
   resizeCanvases();
   createFlakes();
   renderLoops();
