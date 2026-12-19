@@ -278,6 +278,11 @@ export default function App() {
   const [musicOn, setMusicOn] = useState(false);
   const [toast, setToast] = useState(null);
   const [magicReveal, setMagicReveal] = useState(false);
+  const [notificationPermission, setNotificationPermission] = useState(() =>
+    typeof window !== 'undefined' && 'Notification' in window
+      ? window.Notification.permission
+      : 'unsupported'
+  );
 
   const audioCtxRef = useRef(null);
   const musicTimerRef = useRef(null);
@@ -366,6 +371,32 @@ export default function App() {
     toastTimerRef.current = setTimeout(() => setToast(null), duration);
   };
 
+  const requestNotificationPermission = async () => {
+    if (!('Notification' in window)) {
+      setNotificationPermission('unsupported');
+      showToast('This browser does not support notifications.');
+      return;
+    }
+
+    try {
+      const permission = await window.Notification.requestPermission();
+      setNotificationPermission(permission);
+      showToast(
+        permission === 'granted'
+          ? '🎄 Celebration notifications are enabled.'
+          : 'Notifications are blocked. Allow them in your browser settings.',
+        5000
+      );
+    } catch (error) {
+      showToast(
+        error instanceof Error
+          ? `Unable to enable notifications: ${error.message}`
+          : 'Unable to enable notifications in this browser.',
+        5000
+      );
+    }
+  };
+
   // Toggle an instrumental Jingle Bells arrangement using Web Audio.
   const toggleMusic = async ({ automatic = false } = {}) => {
     if (musicOn) {
@@ -450,7 +481,34 @@ export default function App() {
     ) return;
 
     countdownAlertedRef.current = eventConfig.isoDateTime;
-    showToast('🎄 The countdown is complete! Merry Christmas! 🎶', 8000);
+    if ('Notification' in window && window.Notification.permission === 'granted') {
+      try {
+        const notification = new window.Notification(
+          '🎄 Christmas Celebration Countdown Complete!',
+          {
+            body: 'The celebration is starting now. Merry Christmas from Bonam Venkata Chalamayya Institute of Technology & Science!',
+            tag: `bvcits-countdown-${eventConfig.isoDateTime}`
+          }
+        );
+        notification.onclick = () => {
+          window.focus();
+          notification.close();
+        };
+        showToast('🎄 Countdown complete! A Christmas notification has been sent.', 8000);
+      } catch (error) {
+        showToast(
+          error instanceof Error
+            ? `Countdown complete, but the notification could not be sent: ${error.message}`
+            : 'Countdown complete, but the notification could not be sent.',
+          8000
+        );
+      }
+    } else {
+      showToast(
+        '🎄 Countdown complete! Enable browser notifications with the Alerts button.',
+        8000
+      );
+    }
     if (!musicOn) void toggleMusic({ automatic: true });
   }, [countdownCompleteFor, eventConfig.isoDateTime, musicOn]);
 
@@ -926,6 +984,22 @@ export default function App() {
           right: 'max(env(safe-area-inset-right, 0px), 1rem)'
         }}
       >
+        <button
+          type="button"
+          onClick={requestNotificationPermission}
+          title="Enable countdown completion notifications"
+          aria-label="Enable countdown completion notifications"
+          className="glass-panel min-h-11 min-w-11 px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium text-[#f8e3a3] hover:border-[#f8e3a3] transition flex items-center justify-center gap-1.5 cursor-pointer"
+        >
+          <span aria-hidden="true">🔔</span>
+          <span className="hidden sm:inline">
+            {notificationPermission === 'granted'
+              ? 'Alerts On'
+              : notificationPermission === 'denied'
+                ? 'Alerts Blocked'
+                : 'Alerts'}
+          </span>
+        </button>
         <button
           type="button"
           onClick={toggleMusic}
