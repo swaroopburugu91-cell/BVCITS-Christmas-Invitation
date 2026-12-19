@@ -688,7 +688,7 @@ export default function App() {
           left: 0;
           right: 0;
           bottom: max(8px, env(safe-area-inset-bottom, 0px));
-          height: 142px;
+          height: 190px;
           overflow: hidden;
           pointer-events: none;
           z-index: 15;
@@ -708,6 +708,14 @@ export default function App() {
         .walking-santa-leg.back { transform-origin: 54px 106px; animation-delay: -.42s; }
         .walking-santa-arm { transform-box: view-box; transform-origin: 83px 72px; animation: santaArmWalk .42s ease-in-out infinite alternate; }
         .walking-santa-arm.back { transform-origin: 43px 72px; animation-delay: -.42s; }
+        .walking-santa-arm.throwing-arm { animation: santaThrowArm 4.8s ease-in-out infinite; }
+        .throwing-gift {
+          transform-box: view-box;
+          transform-origin: 113px 98px;
+          opacity: 0;
+          animation: giftToss 4.8s ease-in-out infinite;
+        }
+        .throwing-gift.second { animation-delay: 2.112s; }
         @keyframes santaWalkAcross {
           0% { transform: translateX(0); }
           100% { transform: translateX(calc(100vw + 290px)); }
@@ -723,6 +731,19 @@ export default function App() {
         @keyframes santaArmWalk {
           0% { transform: rotate(-22deg); }
           100% { transform: rotate(24deg); }
+        }
+        @keyframes santaThrowArm {
+          0%, 8%, 44%, 50%, 58%, 94%, 100% { transform: rotate(20deg); }
+          17%, 61% { transform: rotate(-28deg); }
+          23%, 67% { transform: rotate(-76deg); }
+          31%, 75% { transform: rotate(-42deg); }
+        }
+        @keyframes giftToss {
+          0%, 20%, 52%, 100% { opacity: 0; transform: translate(0, 0) rotate(0); }
+          23% { opacity: 1; transform: translate(0, 0) rotate(0); }
+          36% { opacity: 1; transform: translate(28px, -67px) rotate(150deg); }
+          48% { opacity: 1; transform: translate(82px, -18px) rotate(310deg); }
+          51% { opacity: 0; transform: translate(112px, 42px) rotate(430deg); }
         }
         @media (prefers-reduced-motion: reduce) {
           .walking-santa-track { display: none; }
@@ -778,14 +799,22 @@ export default function App() {
               <circle cx="92" cy="19" r="6" fill="#fff9ed" />
             </g>
 
-            <g className="walking-santa-arm">
+            <g className="walking-santa-arm throwing-arm">
               <path d="M91 68 L103 83 L107 96" fill="none" stroke="#c92b3e" strokeWidth="13" strokeLinecap="round" />
               <path d="M101 80 L112 84" stroke="#fff9ed" strokeWidth="7" strokeLinecap="round" />
               <circle cx="108" cy="98" r="7" fill="#efbd91" />
-              <path d="M108 101 L113 111" stroke="#6b8f4e" strokeWidth="4" />
-              <path d="M103 110 C98 118 103 128 113 128 C123 128 127 119 121 112 L118 107 Z" fill="#5b8c4a" stroke="#d4af37" strokeWidth="2" />
-              <path d="M109 111 L119 124 M120 111 L106 124" stroke="#f8e3a3" strokeWidth="3" />
             </g>
+
+            {[0, 1].map((gift) => (
+              <g
+                key={gift}
+                className={`throwing-gift${gift ? ' second' : ''}`}
+              >
+                <rect x="103" y="91" width="19" height="17" rx="2" fill={gift ? '#3f8b58' : '#d43b4d'} stroke="#f8e3a3" strokeWidth="2" />
+                <path d="M112.5 92 V107 M104 99.5 H121" stroke="#f8e3a3" strokeWidth="3" />
+                <path d="M112 91 C106 84 102 89 112 95 C122 89 118 84 112 91" fill="#f3cf70" stroke="#fff0b0" strokeWidth="1" />
+              </g>
+            ))}
           </svg>
         </div>
       </div>
