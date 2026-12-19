@@ -683,10 +683,112 @@ export default function App() {
           to { opacity: 1; transform: translateY(0); }
         }
 
+        .walking-santa-track {
+          position: fixed;
+          left: 0;
+          right: 0;
+          bottom: max(8px, env(safe-area-inset-bottom, 0px));
+          height: 142px;
+          overflow: hidden;
+          pointer-events: none;
+          z-index: 15;
+        }
+        .walking-santa {
+          position: absolute;
+          bottom: 0;
+          left: -145px;
+          width: 130px;
+          height: 140px;
+          animation: santaWalkAcross 22s linear infinite;
+          will-change: transform;
+        }
+        .walking-santa svg { display: block; width: 100%; height: 100%; overflow: visible; }
+        .walking-santa-body { transform-box: fill-box; transform-origin: center bottom; animation: santaBodyBounce .42s ease-in-out infinite alternate; }
+        .walking-santa-leg { transform-box: view-box; transform-origin: 72px 106px; animation: santaLegWalk .42s ease-in-out infinite alternate; }
+        .walking-santa-leg.back { transform-origin: 54px 106px; animation-delay: -.42s; }
+        .walking-santa-arm { transform-box: view-box; transform-origin: 83px 72px; animation: santaArmWalk .42s ease-in-out infinite alternate; }
+        .walking-santa-arm.back { transform-origin: 43px 72px; animation-delay: -.42s; }
+        @keyframes santaWalkAcross {
+          0% { transform: translateX(0); }
+          100% { transform: translateX(calc(100vw + 290px)); }
+        }
+        @keyframes santaBodyBounce {
+          0% { transform: translateY(0) rotate(-1deg); }
+          100% { transform: translateY(-4px) rotate(1deg); }
+        }
+        @keyframes santaLegWalk {
+          0% { transform: rotate(28deg); }
+          100% { transform: rotate(-28deg); }
+        }
+        @keyframes santaArmWalk {
+          0% { transform: rotate(-22deg); }
+          100% { transform: rotate(24deg); }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .walking-santa-track { display: none; }
+        }
+
       `}</style>
 
       {/* Snowfall Canvas */}
       <SnowCanvas />
+
+      {/* Walking Santa animation */}
+      <div className="walking-santa-track" aria-hidden="true">
+        <div className="walking-santa">
+          <svg viewBox="0 0 140 150">
+            <ellipse cx="70" cy="141" rx="38" ry="5" fill="rgba(0,0,0,.24)" />
+
+            <g className="walking-santa-leg back">
+              <path d="M53 103 L50 122 L47 135" fill="none" stroke="#a51f32" strokeWidth="13" strokeLinecap="round" />
+              <path d="M47 132 C37 131 34 137 37 141 L53 141 C58 137 55 133 47 132" fill="#252019" />
+              <path d="M38 138 L53 138" stroke="#f8e3a3" strokeWidth="3" />
+            </g>
+            <g className="walking-santa-leg">
+              <path d="M74 103 L78 122 L81 135" fill="none" stroke="#c92b3e" strokeWidth="13" strokeLinecap="round" />
+              <path d="M81 132 C71 131 68 137 71 141 L87 141 C92 137 89 133 81 132" fill="#252019" />
+              <path d="M72 138 L87 138" stroke="#f8e3a3" strokeWidth="3" />
+            </g>
+
+            <g className="walking-santa-arm back">
+              <path d="M47 68 L34 84 L29 96" fill="none" stroke="#a51f32" strokeWidth="13" strokeLinecap="round" />
+              <path d="M29 91 C24 89 20 94 23 99 C27 105 33 102 35 97" fill="#efbd91" />
+              <path d="M27 81 L39 88" stroke="#fff9ed" strokeWidth="6" strokeLinecap="round" />
+            </g>
+
+            <g className="walking-santa-body">
+              <path d="M48 61 C52 53 86 53 91 63 L99 106 C87 115 50 115 40 105 Z" fill="#c92b3e" stroke="#821b2c" strokeWidth="3" />
+              <path d="M43 101 C58 106 82 106 96 101 L98 111 C83 117 55 117 39 111 Z" fill="#fff9ed" />
+              <path d="M45 94 C61 99 79 99 94 94 L96 102 C81 108 57 108 42 102 Z" fill="#252019" />
+              <rect x="64" y="95" width="12" height="10" rx="2" fill="#f3cf70" />
+              <path d="M47 65 C34 71 29 82 28 91" fill="none" stroke="#c92b3e" strokeWidth="14" strokeLinecap="round" />
+              <path d="M27 85 L38 89" stroke="#fff9ed" strokeWidth="7" strokeLinecap="round" />
+              <path d="M89 66 C101 70 106 82 105 93" fill="none" stroke="#c92b3e" strokeWidth="14" strokeLinecap="round" />
+              <path d="M99 88 L110 87" stroke="#fff9ed" strokeWidth="7" strokeLinecap="round" />
+              <circle cx="106" cy="91" r="7" fill="#efbd91" />
+
+              <circle cx="69" cy="44" r="28" fill="#efbd91" stroke="#7f3a2d" strokeWidth="2" />
+              <path d="M47 48 C47 32 57 24 70 25 C83 26 91 34 91 48 C86 44 82 39 80 34 C71 42 60 43 47 42 Z" fill="#fff9ed" />
+              <ellipse cx="69" cy="53" rx="18" ry="16" fill="#fff9ed" />
+              <circle cx="60" cy="43" r="2.6" fill="#252019" />
+              <circle cx="77" cy="43" r="2.6" fill="#252019" />
+              <ellipse cx="69" cy="50" rx="4" ry="3" fill="#e68d79" />
+              <path d="M57 28 C53 12 63 4 77 8 L87 4 L83 16 L96 21 L90 29 Z" fill="#c92b3e" stroke="#821b2c" strokeWidth="2" />
+              <path d="M53 27 C65 24 80 24 91 28 L90 35 C77 32 65 32 53 35 Z" fill="#fff9ed" />
+              <circle cx="92" cy="19" r="6" fill="#fff9ed" />
+            </g>
+
+            <g className="walking-santa-arm">
+              <path d="M91 68 L103 83 L107 96" fill="none" stroke="#c92b3e" strokeWidth="13" strokeLinecap="round" />
+              <path d="M101 80 L112 84" stroke="#fff9ed" strokeWidth="7" strokeLinecap="round" />
+              <circle cx="108" cy="98" r="7" fill="#efbd91" />
+              <path d="M108 101 L113 111" stroke="#6b8f4e" strokeWidth="4" />
+              <path d="M103 110 C98 118 103 128 113 128 C123 128 127 119 121 112 L118 107 Z" fill="#5b8c4a" stroke="#d4af37" strokeWidth="2" />
+              <path d="M109 111 L119 124 M120 111 L106 124" stroke="#f8e3a3" strokeWidth="3" />
+            </g>
+          </svg>
+        </div>
+      </div>
 
       {/* Cinematic constellation-to-Christmas-tree transition */}
       {magicReveal && (
