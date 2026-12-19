@@ -643,10 +643,12 @@ export default function App() {
         .cartoon-reindeer {
           transform-box: fill-box;
           transform-origin: bottom center;
-          animation: reindeerCanter 0.72s ease-in-out infinite alternate;
+          opacity: 0;
+          animation: reindeerArrive 0.75s ease-out forwards, reindeerCanter 0.72s ease-in-out 0.75s infinite alternate;
         }
-        .cartoon-reindeer:nth-of-type(2) { animation-delay: -0.24s; }
-        .cartoon-reindeer:nth-of-type(3) { animation-delay: -0.48s; }
+        .cartoon-reindeer:nth-of-type(1) { animation-delay: 0s, 0.75s; }
+        .cartoon-reindeer:nth-of-type(2) { animation-delay: 0.38s, 1.13s; }
+        .cartoon-reindeer:nth-of-type(3) { animation-delay: 0.76s, 1.51s; }
         .cartoon-leg {
           transform-box: fill-box;
           transform-origin: top center;
@@ -657,6 +659,11 @@ export default function App() {
           transform-box: fill-box;
           transform-origin: center bottom;
           animation: santaWave 1.1s ease-in-out infinite alternate;
+        }
+        .cartoon-sleigh {
+          opacity: 0;
+          transform-origin: right bottom;
+          animation: sleighArrive 1.2s cubic-bezier(.2,.8,.2,1) 1.55s forwards;
         }
         .cartoon-gift {
           transform-box: fill-box;
@@ -674,6 +681,15 @@ export default function App() {
         @keyframes reindeerCanter {
           0% { transform: translateY(0) rotate(-1deg); }
           100% { transform: translateY(-5px) rotate(1deg); }
+        }
+        @keyframes reindeerArrive {
+          0% { opacity: 0; transform: translateX(70px) translateY(8px) scale(.86); }
+          100% { opacity: 1; transform: translateX(0) translateY(0) scale(1); }
+        }
+        @keyframes sleighArrive {
+          0% { opacity: 0; transform: translateX(-90px) translateY(15px) scale(.82); }
+          65% { opacity: 1; }
+          100% { opacity: 1; transform: translateX(0) translateY(0) scale(1); }
         }
         @keyframes hoofRun {
           0% { transform: rotate(17deg); }
@@ -781,7 +797,7 @@ export default function App() {
             ))}
 
             {/* Sleigh */}
-            <g transform="translate(-5 74)">
+            <g className="cartoon-sleigh" transform="translate(-5 74)">
               <path d="M38 96 C42 128 70 144 123 144 C169 144 180 118 174 91 L38 96 Z" fill="url(#sleighRed)" stroke="#f1ca74" strokeWidth="6" />
               <path d="M28 137 C52 166 139 169 176 135" fill="none" stroke="#b88930" strokeWidth="8" strokeLinecap="round" />
               <path d="M36 127 C75 149 150 148 170 127" fill="none" stroke="url(#goldTrim)" strokeWidth="5" strokeLinecap="round" />
