@@ -34,6 +34,7 @@ const DEPARTMENTS = [
   'MBA',
   'MCA',
   'BBA',
+  'BCA',
   'DIPLOMA'
 ];
 
