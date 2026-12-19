@@ -613,41 +613,224 @@ export default function App() {
           to { opacity: 1; transform: translateY(0); }
         }
 
-        /* Flying Santa Claus Sleigh Animation */
+        /* Real illustrated Santa sleigh flight */
         .santa-track {
           position: fixed;
-          top: 68px;
+          top: 72px;
           left: 0;
           width: 100%;
+          height: 96px;
           pointer-events: none;
           z-index: 5;
           overflow: hidden;
         }
-        .santa-sleigh {
-          display: inline-flex;
-          align-items: center;
-          gap: 6px;
-          font-size: 2rem;
-          filter: drop-shadow(0 6px 14px rgba(248, 227, 163, 0.55));
-          animation: flyAcross 18s linear infinite, bobFlight 2.6s ease-in-out infinite alternate;
+        .santa-flight {
+          position: absolute;
+          display: flex;
+          align-items: flex-end;
+          width: 280px;
+          height: 82px;
+          filter: drop-shadow(0 8px 10px rgba(0, 0, 0, 0.45));
+          animation: flyAcross 16s linear infinite;
           will-change: transform;
         }
-        .santa-trail {
-          font-size: 0.9rem;
-          opacity: 0.75;
-          letter-spacing: 3px;
-          animation: twinkle 1.2s infinite alternate;
+        .reindeer-team {
+          position: absolute;
+          left: 0;
+          bottom: 18px;
+          display: flex;
+          align-items: flex-end;
+          gap: 20px;
+          width: 150px;
         }
-        @media (max-width: 640px) {
-          .santa-track { display: none; }
+        .reindeer {
+          position: relative;
+          width: 34px;
+          height: 28px;
+          border-radius: 55% 48% 48% 55%;
+          background: #8a4f2d;
+          box-shadow: inset -7px -4px 0 rgba(93, 48, 27, 0.35);
+          animation: reindeerRun 0.55s ease-in-out infinite alternate;
+        }
+        .reindeer:nth-child(2) { animation-delay: -0.18s; }
+        .reindeer:nth-child(3) { animation-delay: -0.36s; }
+        .reindeer::before {
+          content: '';
+          position: absolute;
+          width: 17px;
+          height: 20px;
+          right: -10px;
+          top: -11px;
+          border-radius: 70% 70% 55% 55%;
+          background: #9d6038;
+          transform: rotate(12deg);
+        }
+        .reindeer::after {
+          content: '';
+          position: absolute;
+          width: 8px;
+          height: 8px;
+          right: -13px;
+          top: -17px;
+          border: 2px solid #4b2a1b;
+          border-bottom: 0;
+          border-radius: 8px 8px 0 0;
+          box-shadow: 5px 4px 0 -2px #4b2a1b;
+        }
+        .reindeer .leg {
+          position: absolute;
+          width: 4px;
+          height: 20px;
+          bottom: -14px;
+          border-radius: 4px;
+          background: #6f3b23;
+          transform-origin: top;
+          animation: reindeerLeg 0.55s ease-in-out infinite alternate;
+        }
+        .reindeer .leg.one { left: 7px; }
+        .reindeer .leg.two { right: 7px; animation-delay: -0.55s; }
+        .reindeer-rope {
+          position: absolute;
+          width: 58px;
+          height: 2px;
+          right: -58px;
+          top: 11px;
+          background: #d4af37;
+          transform: rotate(-4deg);
+          transform-origin: left;
+        }
+        .sleigh {
+          position: absolute;
+          right: 10px;
+          bottom: 8px;
+          width: 112px;
+          height: 43px;
+          border-radius: 10px 18px 20px 8px;
+          background: linear-gradient(145deg, #b82032 0%, #731525 78%);
+          border: 2px solid #e9c868;
+          box-shadow: inset -8px -7px 0 rgba(78, 7, 20, 0.24);
+        }
+        .sleigh::after {
+          content: '';
+          position: absolute;
+          left: -12px;
+          right: -10px;
+          bottom: -10px;
+          height: 12px;
+          border: 4px solid #d4af37;
+          border-top: 0;
+          border-radius: 0 0 55px 55px;
+        }
+        .santa-person {
+          position: absolute;
+          left: 25px;
+          bottom: 33px;
+          width: 48px;
+          height: 58px;
+          animation: santaBob 1.3s ease-in-out infinite alternate;
+        }
+        .santa-body {
+          position: absolute;
+          left: 7px;
+          bottom: 0;
+          width: 38px;
+          height: 38px;
+          border-radius: 16px 16px 9px 9px;
+          background: linear-gradient(90deg, #ad1e2d, #d92f42 60%, #861725);
+          border: 1px solid #f8e3a3;
+        }
+        .santa-body::after {
+          content: '';
+          position: absolute;
+          left: 17px;
+          top: 4px;
+          width: 5px;
+          height: 32px;
+          background: #20251f;
+          border-radius: 4px;
+          box-shadow: 0 18px 0 -1px #f8e3a3;
+        }
+        .santa-head {
+          position: absolute;
+          left: 15px;
+          top: 2px;
+          width: 25px;
+          height: 25px;
+          border-radius: 50%;
+          background: #f1bc94;
+          z-index: 2;
+        }
+        .santa-hat {
+          position: absolute;
+          left: 9px;
+          top: -10px;
+          width: 34px;
+          height: 22px;
+          border-radius: 22px 22px 4px 4px;
+          background: #c92e3e;
+          transform: rotate(-8deg);
+          z-index: 3;
+        }
+        .santa-hat::before {
+          content: '';
+          position: absolute;
+          left: -3px;
+          bottom: -5px;
+          width: 38px;
+          height: 8px;
+          border-radius: 8px;
+          background: #fff;
+        }
+        .santa-hat::after {
+          content: '';
+          position: absolute;
+          right: -7px;
+          top: -5px;
+          width: 10px;
+          height: 10px;
+          border-radius: 50%;
+          background: #fff;
+        }
+        .santa-beard {
+          position: absolute;
+          left: 10px;
+          top: 13px;
+          width: 36px;
+          height: 31px;
+          border-radius: 8px 8px 22px 22px;
+          background: #fffaf0;
+          z-index: 3;
+        }
+        .gift-bag {
+          position: absolute;
+          right: 2px;
+          bottom: 23px;
+          width: 29px;
+          height: 35px;
+          border-radius: 50% 50% 42% 42%;
+          background: #7a9f55;
+          border: 2px solid #d4af37;
+          z-index: 4;
         }
         @keyframes flyAcross {
-          0%   { transform: translateX(-220px); }
-          100% { transform: translateX(calc(100vw + 220px)); }
+          0%   { transform: translateX(-300px) translateY(4px); }
+          45%  { transform: translateX(calc(50vw - 140px)) translateY(-8px); }
+          100% { transform: translateX(calc(100vw + 300px)) translateY(5px); }
         }
-        @keyframes bobFlight {
-          0%   { margin-top: 0px; }
-          100% { margin-top: 14px; }
+        @keyframes reindeerRun {
+          0% { transform: translateY(0) rotate(-2deg); }
+          100% { transform: translateY(-4px) rotate(2deg); }
+        }
+        @keyframes reindeerLeg {
+          0% { transform: rotate(20deg); }
+          100% { transform: rotate(-24deg); }
+        }
+        @keyframes santaBob {
+          0% { transform: rotate(-1deg) translateY(0); }
+          100% { transform: rotate(1deg) translateY(-4px); }
+        }
+        @media (max-width: 640px) {
+          .santa-track { top: 58px; height: 70px; transform: scale(.72); transform-origin: top left; }
         }
       `}</style>
 
@@ -682,14 +865,27 @@ export default function App() {
         </div>
       )}
 
-      {/* Flying Santa Claus Animation */}
+      {/* Illustrated flying Santa Claus and reindeer */}
       <div className="santa-track" aria-hidden="true">
-        <div className="santa-sleigh">
-          <span className="santa-trail">✨✦·</span>
-          <span>🛷</span>
-          <span>🎅</span>
-          <span>🦌</span>
-          <span>🦌</span>
+        <div className="santa-flight">
+          <div className="reindeer-team">
+            {[0, 1, 2].map((reindeer) => (
+              <div className="reindeer" key={reindeer}>
+                <span className="leg one" />
+                <span className="leg two" />
+                {reindeer === 2 && <span className="reindeer-rope" />}
+              </div>
+            ))}
+          </div>
+          <div className="sleigh">
+            <div className="santa-person">
+              <div className="santa-hat" />
+              <div className="santa-head" />
+              <div className="santa-beard" />
+              <div className="santa-body" />
+            </div>
+            <div className="gift-bag" />
+          </div>
         </div>
       </div>
 
