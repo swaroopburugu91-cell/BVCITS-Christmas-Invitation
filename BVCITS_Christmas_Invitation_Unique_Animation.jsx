@@ -119,6 +119,47 @@ const ROLE_DATA = {
 // ---------- Snowfall Canvas Component ----------
 function SnowCanvas() {
   const canvasRef = useRef(null);
+  const tiltRef = useRef(0);
+  const [tiltEnabled, setTiltEnabled] = useState(false);
+  const [showTiltControl, setShowTiltControl] = useState(false);
+
+  useEffect(() => {
+    if (!('DeviceOrientationEvent' in window)) return;
+    const OrientationEvent = window.DeviceOrientationEvent;
+    setShowTiltControl(
+      typeof OrientationEvent.requestPermission !== 'function' ||
+      window.location.protocol === 'https:' ||
+      window.location.hostname === 'localhost'
+    );
+  }, []);
+
+  useEffect(() => {
+    if (!tiltEnabled) return;
+
+    const handleOrientation = (event) => {
+      if (typeof event.gamma !== 'number') return;
+      const angle = Math.max(-35, Math.min(35, event.gamma));
+      tiltRef.current += (angle / 35 - tiltRef.current) * 0.12;
+    };
+
+    window.addEventListener('deviceorientation', handleOrientation, true);
+    return () => window.removeEventListener('deviceorientation', handleOrientation, true);
+  }, [tiltEnabled]);
+
+  const enableTiltSnow = async () => {
+    try {
+      if (
+        typeof window.DeviceOrientationEvent !== 'undefined' &&
+        typeof window.DeviceOrientationEvent.requestPermission === 'function'
+      ) {
+        const permission = await window.DeviceOrientationEvent.requestPermission();
+        if (permission !== 'granted') return;
+      }
+      setTiltEnabled(true);
+    } catch {
+      setTiltEnabled(true);
+    }
+  };
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -155,7 +196,10 @@ function SnowCanvas() {
 
         f.y += f.speedY;
         f.sway += 0.012 + f.speedY * 0.003;
-        f.x += f.speedX + Math.sin(f.sway) * 0.32;
+        f.x +=
+          f.speedX +
+          Math.sin(f.sway) * 0.32 +
+          tiltRef.current * 2.8;
         if (f.y > canvas.height + 5) {
           f.y = -5;
           f.x = Math.random() * canvas.width;
@@ -168,18 +212,42 @@ function SnowCanvas() {
 
     resize();
     animate();
+    const handlePointerMove = (event) => {
+      if (event.pointerType && event.pointerType !== 'mouse') return;
+      const normalized = (event.clientX / window.innerWidth) * 2 - 1;
+      tiltRef.current += (normalized - tiltRef.current) * 0.08;
+    };
+    const handlePointerLeave = () => {
+      tiltRef.current *= 0.5;
+    };
     window.addEventListener('resize', resize);
+    window.addEventListener('pointermove', handlePointerMove);
+    document.documentElement.addEventListener('mouseleave', handlePointerLeave);
     return () => {
       window.removeEventListener('resize', resize);
+      window.removeEventListener('pointermove', handlePointerMove);
+      document.documentElement.removeEventListener('mouseleave', handlePointerLeave);
       cancelAnimationFrame(animId);
     };
   }, []);
 
   return (
-    <canvas
-      ref={canvasRef}
-      className="fixed inset-0 w-full h-full pointer-events-none z-[50]"
-    />
+    <>
+      <canvas
+        ref={canvasRef}
+        className="fixed inset-0 w-full h-full pointer-events-none z-[50]"
+      />
+      {showTiltControl && !tiltEnabled && (
+        <button
+          type="button"
+          onClick={enableTiltSnow}
+          className="fixed bottom-4 left-1/2 -translate-x-1/2 z-[51] rounded-full border border-[#f8e3a3]/50 bg-[#06261d]/90 px-4 py-2 text-xs font-semibold text-[#f8e3a3] shadow-lg backdrop-blur-md"
+          aria-label="Enable gyroscope snowfall direction"
+        >
+          Enable Tilt Snow
+        </button>
+      )}
+    </>
   );
 }
 
