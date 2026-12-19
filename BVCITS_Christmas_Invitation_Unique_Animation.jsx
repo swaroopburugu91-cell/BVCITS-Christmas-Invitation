@@ -26,6 +26,7 @@ const DEFAULT_EVENT = {
 
 const DEPARTMENTS = [
   'ALL DEPARTMENTS',
+  'FIRST YEAR',
   'CSE',
   'CAD & ML',
   'ECE',
