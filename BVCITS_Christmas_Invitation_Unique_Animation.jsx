@@ -263,6 +263,7 @@ export default function App() {
   const [eventConfig, setEventConfig] = useState({ ...DEFAULT_EVENT });
   const [eventConfigUnavailable, setEventConfigUnavailable] = useState(false);
   const [countdown, setCountdown] = useState({ days: '00', hours: '00', mins: '00', secs: '00' });
+  const [countdownCompleteFor, setCountdownCompleteFor] = useState(null);
   const [rsvpMap, setRsvpMap] = useState(() => {
     try {
       return {
@@ -281,6 +282,7 @@ export default function App() {
   const audioCtxRef = useRef(null);
   const musicTimerRef = useRef(null);
   const toastTimerRef = useRef(null);
+  const countdownAlertedRef = useRef(null);
 
   // Inject fonts and custom animations once
   useEffect(() => {
@@ -324,9 +326,16 @@ export default function App() {
 
   // Countdown Timer
   useEffect(() => {
+    const target = new Date(eventConfig.isoDateTime).getTime();
+    let previousDiff = target - Date.now();
+
     const update = () => {
-      const target = new Date(eventConfig.isoDateTime).getTime();
-      const diff = Math.max(0, target - Date.now());
+      const currentDiff = target - Date.now();
+      const diff = Math.max(0, currentDiff);
+      if (previousDiff > 0 && currentDiff <= 0) {
+        setCountdownCompleteFor(eventConfig.isoDateTime);
+      }
+      previousDiff = currentDiff;
       const days = Math.floor(diff / (1000 * 60 * 60 * 24));
       const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
       const mins = Math.floor((diff / (1000 * 60)) % 60);
@@ -351,14 +360,14 @@ export default function App() {
     };
   }, []);
 
-  const showToast = (msg) => {
+  const showToast = (msg, duration = 2800) => {
     setToast(msg);
     if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
-    toastTimerRef.current = setTimeout(() => setToast(null), 2800);
+    toastTimerRef.current = setTimeout(() => setToast(null), duration);
   };
 
   // Toggle an instrumental Jingle Bells arrangement using Web Audio.
-  const toggleMusic = async () => {
+  const toggleMusic = async ({ automatic = false } = {}) => {
     if (musicOn) {
       clearTimeout(musicTimerRef.current);
       musicTimerRef.current = null;
@@ -383,6 +392,11 @@ export default function App() {
       let step = 0;
 
       const playNextNote = () => {
+        if (automatic && step >= melody.length) {
+          musicTimerRef.current = null;
+          setMusicOn(false);
+          return;
+        }
         const [frequency, beats] = melody[step % melody.length];
         const noteDuration = beats * beatSeconds;
 
@@ -419,12 +433,26 @@ export default function App() {
       setMusicOn(true);
     } catch (error) {
       showToast(
-        error instanceof Error
-          ? `Unable to play music: ${error.message}`
-          : 'Unable to play music in this browser.'
+        automatic
+          ? '🎄 The countdown is complete! Tap Music On to hear Jingle Bells.'
+          : error instanceof Error
+            ? `Unable to play music: ${error.message}`
+            : 'Unable to play music in this browser.',
+        8000
       );
     }
   };
+
+  useEffect(() => {
+    if (
+      countdownCompleteFor !== eventConfig.isoDateTime ||
+      countdownAlertedRef.current === eventConfig.isoDateTime
+    ) return;
+
+    countdownAlertedRef.current = eventConfig.isoDateTime;
+    showToast('🎄 The countdown is complete! Merry Christmas! 🎶', 8000);
+    if (!musicOn) void toggleMusic({ automatic: true });
+  }, [countdownCompleteFor, eventConfig.isoDateTime, musicOn]);
 
   // Role Selection -> Envelope Animation -> Invitation Card
   const openEnvelope = (role) => {
@@ -1213,7 +1241,7 @@ export default function App() {
 
       {/* Toast Notification */}
       {toast && (
-        <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full glass-panel border border-[#f8e3a3]/60 text-[#f8e3a3] text-sm font-medium shadow-xl whitespace-nowrap">
+        <div role="alert" aria-live="assertive" className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 max-w-[calc(100vw-2rem)] px-5 py-2.5 rounded-full glass-panel border border-[#f8e3a3]/60 text-[#f8e3a3] text-sm font-medium text-center shadow-xl">
           {toast}
         </div>
       )}
