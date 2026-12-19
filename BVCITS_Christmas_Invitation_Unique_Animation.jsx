@@ -465,7 +465,7 @@ export default function App() {
     } catch (error) {
       showToast(
         automatic
-          ? '🎄 The countdown is complete! Tap Music On to hear Jingle Bells.'
+          ? '🎄 Countdown complete! Come to the college grounds. Tap Music On for Jingle Bells.'
           : error instanceof Error
             ? `Unable to play music: ${error.message}`
             : 'Unable to play music in this browser.',
@@ -484,9 +484,9 @@ export default function App() {
     if ('Notification' in window && window.Notification.permission === 'granted') {
       try {
         const notification = new window.Notification(
-          '🎄 Christmas Celebration Countdown Complete!',
+          '🎄 Come to the College Grounds!',
           {
-            body: 'The celebration is starting now. Merry Christmas from Bonam Venkata Chalamayya Institute of Technology & Science!',
+            body: 'The Christmas celebration is starting now at Bonam Venkata Chalamayya Institute of Technology & Science. Join us on the college grounds!',
             tag: `bvcits-countdown-${eventConfig.isoDateTime}`
           }
         );
@@ -494,7 +494,7 @@ export default function App() {
           window.focus();
           notification.close();
         };
-        showToast('🎄 Countdown complete! A Christmas notification has been sent.', 8000);
+        showToast('🎄 Countdown complete! Come to the college grounds for the Christmas celebration. 🎶', 8000);
       } catch (error) {
         showToast(
           error instanceof Error
@@ -505,7 +505,7 @@ export default function App() {
       }
     } else {
       showToast(
-        '🎄 Countdown complete! Enable browser notifications with the Alerts button.',
+        '🎄 Countdown complete! Come to the college grounds. Enable browser notifications with the Alerts button.',
         8000
       );
     }
