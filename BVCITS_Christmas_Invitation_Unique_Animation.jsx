@@ -613,61 +613,86 @@ export default function App() {
           to { opacity: 1; transform: translateY(0); }
         }
 
-        /* Reference-style Santa and reindeer flight */
+        /* Cartoon Santa and reindeer flight */
         .santa-track {
           position: fixed;
-          top: 46px;
+          top: 42px;
           left: 0;
           width: 100%;
-          height: 150px;
+          height: 190px;
           pointer-events: none;
           z-index: 6;
           overflow: hidden;
-          filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.48));
         }
         .santa-flight {
           position: absolute;
-          left: -330px;
+          left: -520px;
           top: 0;
-          width: 310px;
-          height: 210px;
-          overflow: hidden;
-          border-radius: 18px;
-          transform-origin: center;
-          animation: santaFly 19s linear infinite, santaGlide 2.4s ease-in-out infinite alternate;
-          will-change: transform;
+          width: min(520px, 82vw);
+          height: 180px;
+          filter: drop-shadow(0 12px 13px rgba(0, 0, 0, 0.42));
+          animation: santaFly 18s linear infinite, santaGlide 1.8s ease-in-out infinite alternate;
+          will-change: transform, left;
         }
-        .santa-flight img {
+        .santa-flight svg {
+          display: block;
           width: 100%;
           height: 100%;
-          display: block;
-          object-fit: cover;
-          object-position: 50% 50%;
-          transform: scale(1.04);
+          overflow: visible;
         }
-        .santa-flight::after {
-          content: '';
-          position: absolute;
-          inset: 0;
-          border-radius: inherit;
-          border: 1px solid rgba(248, 227, 163, 0.35);
-          background: linear-gradient(110deg, rgba(255,255,255,.09), transparent 35%);
-          pointer-events: none;
+        .cartoon-reindeer {
+          transform-box: fill-box;
+          transform-origin: bottom center;
+          animation: reindeerCanter 0.72s ease-in-out infinite alternate;
+        }
+        .cartoon-reindeer:nth-of-type(2) { animation-delay: -0.24s; }
+        .cartoon-reindeer:nth-of-type(3) { animation-delay: -0.48s; }
+        .cartoon-leg {
+          transform-box: fill-box;
+          transform-origin: top center;
+          animation: hoofRun 0.72s ease-in-out infinite alternate;
+        }
+        .cartoon-leg.back { animation-delay: -0.72s; }
+        .cartoon-santa {
+          transform-box: fill-box;
+          transform-origin: center bottom;
+          animation: santaWave 1.1s ease-in-out infinite alternate;
+        }
+        .cartoon-gift {
+          transform-box: fill-box;
+          transform-origin: center;
+          animation: giftBounce 0.9s ease-in-out infinite alternate;
         }
         @keyframes santaFly {
-          0% { left: -330px; }
-          100% { left: calc(100% + 330px); }
+          0% { left: -520px; }
+          100% { left: calc(100% + 520px); }
         }
         @keyframes santaGlide {
           0% { margin-top: 0; }
-          100% { margin-top: 14px; }
+          100% { margin-top: 12px; }
+        }
+        @keyframes reindeerCanter {
+          0% { transform: translateY(0) rotate(-1deg); }
+          100% { transform: translateY(-5px) rotate(1deg); }
+        }
+        @keyframes hoofRun {
+          0% { transform: rotate(17deg); }
+          100% { transform: rotate(-17deg); }
+        }
+        @keyframes santaWave {
+          0% { transform: rotate(-1deg) translateY(0); }
+          100% { transform: rotate(2deg) translateY(-3px); }
+        }
+        @keyframes giftBounce {
+          0% { transform: translateY(0) rotate(-2deg); }
+          100% { transform: translateY(-4px) rotate(3deg); }
         }
         @media (max-width: 640px) {
-          .santa-track { top: 36px; height: 110px; }
-          .santa-flight { width: 220px; height: 150px; left: -240px; }
+          .santa-track { top: 34px; height: 145px; }
+          .santa-flight { width: 300px; height: 130px; left: -320px; }
           @keyframes santaFly {
-            0% { left: -240px; }
-            100% { left: calc(100% + 240px); }
+            0% { left: -320px; }
+            100% { left: calc(100% + 320px); }
           }
         }
       `}</style>
@@ -703,10 +728,90 @@ export default function App() {
         </div>
       )}
 
-      {/* Reference-style Santa and reindeer flight */}
+      {/* Cartoon Santa and reindeer flight */}
       <div className="santa-track" aria-hidden="true">
         <div className="santa-flight">
-          <img src="./49.jpg" alt="" />
+          <svg viewBox="0 0 520 220" role="img" aria-label="Flying cartoon Santa with reindeer">
+            <defs>
+              <linearGradient id="sleighRed" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stopColor="#f05a67" />
+                <stop offset="1" stopColor="#9d1830" />
+              </linearGradient>
+              <linearGradient id="reindeerBrown" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stopColor="#c98b50" />
+                <stop offset="1" stopColor="#754326" />
+              </linearGradient>
+              <linearGradient id="goldTrim" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stopColor="#ffe48a" />
+                <stop offset="1" stopColor="#bd8a24" />
+              </linearGradient>
+            </defs>
+
+            {/* Reins */}
+            <path d="M355 128 C390 112 430 116 474 105" fill="none" stroke="#f4cf70" strokeWidth="4" strokeLinecap="round" />
+            <path d="M355 138 C410 128 446 130 486 118" fill="none" stroke="#f4cf70" strokeWidth="3" strokeLinecap="round" />
+
+            {/* Three reindeer */}
+            {[
+              { x: 170, y: 104, scale: 0.82 },
+              { x: 260, y: 94, scale: 0.88 },
+              { x: 350, y: 82, scale: 0.94 }
+            ].map((deer, index) => (
+              <g
+                key={index}
+                className="cartoon-reindeer"
+                transform={`translate(${deer.x} ${deer.y}) scale(${deer.scale})`}
+              >
+                <ellipse cx="42" cy="45" rx="31" ry="24" fill="url(#reindeerBrown)" stroke="#542d1c" strokeWidth="3" />
+                <ellipse cx="72" cy="27" rx="18" ry="14" fill="#a96f43" stroke="#542d1c" strokeWidth="3" />
+                <circle cx="78" cy="23" r="3" fill="#111827" />
+                <path d="M65 17 C60 2 62 -9 54 -18" fill="none" stroke="#542d1c" strokeWidth="4" strokeLinecap="round" />
+                <path d="M56 -17 l-10 -7 M56 -17 l8 -12" fill="none" stroke="#542d1c" strokeWidth="3" strokeLinecap="round" />
+                <path d="M82 18 C86 4 91 -6 101 -12" fill="none" stroke="#542d1c" strokeWidth="4" strokeLinecap="round" />
+                <path d="M101 -12 l10 -5 M101 -12 l-2 -12" fill="none" stroke="#542d1c" strokeWidth="3" strokeLinecap="round" />
+                <path d="M80 30 C91 35 94 44 92 53" fill="none" stroke="#542d1c" strokeWidth="3" />
+                <circle cx="68" cy="44" r="6" fill="#e8a1a1" />
+                <g className="cartoon-leg">
+                  <path d="M26 63 L20 91 L13 91" fill="none" stroke="#754326" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" />
+                </g>
+                <g className="cartoon-leg back">
+                  <path d="M58 61 L64 89 L72 89" fill="none" stroke="#754326" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" />
+                </g>
+              </g>
+            ))}
+
+            {/* Sleigh */}
+            <g transform="translate(-5 74)">
+              <path d="M38 96 C42 128 70 144 123 144 C169 144 180 118 174 91 L38 96 Z" fill="url(#sleighRed)" stroke="#f1ca74" strokeWidth="6" />
+              <path d="M28 137 C52 166 139 169 176 135" fill="none" stroke="#b88930" strokeWidth="8" strokeLinecap="round" />
+              <path d="M36 127 C75 149 150 148 170 127" fill="none" stroke="url(#goldTrim)" strokeWidth="5" strokeLinecap="round" />
+              <path d="M44 98 C63 75 105 75 126 98" fill="#bf263a" stroke="#f1ca74" strokeWidth="5" />
+
+              {/* Santa */}
+              <g className="cartoon-santa" transform="translate(58 22)">
+                <circle cx="38" cy="35" r="29" fill="#efbd91" stroke="#7f3a2d" strokeWidth="3" />
+                <path d="M22 10 C29 -10 58 -8 67 12 C54 5 37 4 22 10 Z" fill="#d52f43" stroke="#8f1e31" strokeWidth="3" />
+                <rect x="20" y="6" width="50" height="11" rx="5" fill="#fff9ed" />
+                <circle cx="65" cy="-3" r="9" fill="#fff9ed" />
+                <ellipse cx="38" cy="61" rx="25" ry="22" fill="#fff7ec" stroke="#7f3a2d" strokeWidth="3" />
+                <circle cx="27" cy="35" r="3" fill="#1f2937" />
+                <circle cx="49" cy="35" r="3" fill="#1f2937" />
+                <path d="M34 43 C38 48 46 48 50 43" fill="none" stroke="#9a4d3f" strokeWidth="3" strokeLinecap="round" />
+                <path d="M12 58 C-4 51 -13 56 -15 68" fill="none" stroke="#efbd91" strokeWidth="10" strokeLinecap="round" />
+                <path d="M64 57 C81 48 89 57 92 69" fill="none" stroke="#efbd91" strokeWidth="10" strokeLinecap="round" />
+                <path d="M10 72 C16 50 60 48 70 73 L68 112 L12 112 Z" fill="#c82b3e" stroke="#8f1e31" strokeWidth="4" />
+                <path d="M40 71 L40 111" stroke="#20251f" strokeWidth="8" />
+              </g>
+
+              {/* Gift sack */}
+              <g className="cartoon-gift" transform="translate(118 66)">
+                <path d="M8 46 C-4 24 12 7 31 10 C50 13 58 31 48 50 Z" fill="#4f8c57" stroke="#315b38" strokeWidth="4" />
+                <path d="M18 15 C15 2 23 -6 34 -6 C42 -4 45 4 41 12" fill="none" stroke="#d7b34d" strokeWidth="6" />
+                <circle cx="31" cy="28" r="5" fill="#ef476f" />
+                <path d="M31 28 l-12 -10 M31 28 l13 -12" stroke="#f8e3a3" strokeWidth="4" strokeLinecap="round" />
+              </g>
+            </g>
+          </svg>
         </div>
       </div>
 
