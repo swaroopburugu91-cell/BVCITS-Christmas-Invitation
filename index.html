@@ -1,58 +1,3454 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Bonam Venkata Chalamayya Institute of Technology &amp; Science Christmas Invitation</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
-  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
-  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
-  <script src="./public-config.js"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#06261d" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>BVCITS Polytechnic Christmas Celebration 2026</title>
+  <meta
+    name="description"
+    content="BVCITS Polytechnic Christmas Celebration 2026 — personalized festive invitations for HODs, Lecturers & Faculty, and Diploma Students."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap"
+    rel="stylesheet"
+  />
   <style>
-    body { margin: 0; }
-  </style>
+:root {
+  --emerald-top: #0e4a38;
+  --emerald-mid: #06261d;
+  --emerald-deep: #03120e;
+  --glass: rgba(6, 38, 29, 0.58);
+  --glass-border: rgba(212, 175, 55, 0.34);
+  --gold-light: #f8e3a3;
+  --gold: #d4af37;
+  --gold-deep: #9e7b18;
+  --burgundy: #4d0f1a;
+  --text-main: #f9f6ee;
+  --text-soft: #cfd8d4;
+  --font-script: 'Great Vibes', 'Brush Script MT', cursive;
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100svh;
+  font-family: var(--font-sans);
+  color: var(--text-main);
+  background:
+    radial-gradient(circle at 50% 0%, var(--emerald-top) 0%, var(--emerald-mid) 46%, var(--emerald-deep) 100%);
+  background-attachment: fixed;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+/* ===================================================
+   TWINKLING TOP FAIRY LIGHTS
+=================================================== */
+.fairy-lights {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 40;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 0 18px;
+  height: 28px;
+  pointer-events: none;
+  border-top: 2px solid rgba(255, 255, 255, 0.14);
+}
+
+.bulb {
+  position: relative;
+  width: 9px;
+  height: 13px;
+  border-radius: 50% 50% 55% 55%;
+  margin-top: 4px;
+  animation: bulbTwinkle 2.2s ease-in-out infinite;
+}
+
+.bulb::before {
+  content: '';
+  position: absolute;
+  top: -5px;
+  left: 3px;
+  width: 3px;
+  height: 5px;
+  background: #2f3e38;
+  border-radius: 1px;
+}
+
+.b-gold { background: #ffd166; box-shadow: 0 0 10px #ffd166, 0 0 20px rgba(255, 209, 102, 0.55); animation-delay: 0s; }
+.b-rose { background: #ef476f; box-shadow: 0 0 10px #ef476f, 0 0 20px rgba(239, 71, 111, 0.55); animation-delay: 0.55s; }
+.b-emerald { background: #06d6a0; box-shadow: 0 0 10px #06d6a0, 0 0 20px rgba(6, 214, 160, 0.55); animation-delay: 1.1s; }
+.b-cream { background: #fff3c4; box-shadow: 0 0 10px #fff3c4, 0 0 20px rgba(255, 243, 196, 0.55); animation-delay: 1.65s; }
+
+@keyframes bulbTwinkle {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.42; transform: scale(0.86); }
+}
+
+/* ===================================================
+   SNOWFALL & STARDUST CANVASES
+=================================================== */
+#snow-canvas,
+#stardust-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+#snow-canvas { z-index: 35; }
+#stardust-canvas { z-index: 36; }
+
+/* ===================================================
+   TOP-RIGHT FIXED CONTROLS
+=================================================== */
+.top-controls {
+  position: fixed;
+  top: 24px;
+  right: 18px;
+  z-index: 60;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.top-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(212, 175, 55, 0.4);
+  background: rgba(6, 38, 29, 0.72);
+  color: var(--gold-light);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.top-pill:hover {
+  transform: translateY(-1px);
+  border-color: var(--gold-light);
+  background: rgba(14, 74, 56, 0.85);
+}
+
+.top-pill.active {
+  background: rgba(212, 175, 55, 0.18);
+  border-color: var(--gold-light);
+}
+
+/* ===================================================
+   ROAMING SANTA CLAUS (AROUND PAGE + SLIP & FALL)
+=================================================== */
+.santa-track {
+  position: fixed;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.santa-walker {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 96px;
+  height: 112px;
+  transform-origin: center 82%;
+  will-change: transform;
+  pointer-events: none;
+}
+
+.santa-bubble {
+  position: absolute;
+  top: -26px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(255, 248, 225, 0.96);
+  color: #5a1220;
+  border: 1px solid #d4af37;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35);
+  animation: bubblePop 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.santa-bubble[hidden] {
+  display: none;
+}
+
+@keyframes bubblePop {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.walking-santa-svg {
+  display: block;
+  transform-origin: center 82%;
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Slipping — flail arms & legs fast and tilt back! */
+.santa-walker.state-slip .walking-santa-svg {
+  transform: rotate(-34deg) translateY(-8px);
+}
+.santa-walker.state-slip .s-leg-front,
+.santa-walker.state-slip .s-leg-back,
+.santa-walker.state-slip .s-arm-front,
+.santa-walker.state-slip .s-arm-back {
+  animation-duration: 0.16s !important;
+}
+
+/* Fallen — comic flat plop on his side/back! */
+.santa-walker.state-fall .walking-santa-svg {
+  transform: rotate(-86deg) translate(-10px, 14px);
+  transition: transform 0.34s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.santa-walker.state-fall .s-body,
+.santa-walker.state-fall .s-leg-front,
+.santa-walker.state-fall .s-leg-back,
+.santa-walker.state-fall .s-arm-front,
+.santa-walker.state-fall .s-arm-back {
+  animation-play-state: paused;
+}
+
+/* Standing back up — bouncy hop! */
+.santa-walker.state-stand .walking-santa-svg {
+  transform: rotate(6deg) translateY(-10px);
+  transition: transform 0.38s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.s-body {
+  transform-origin: 55px 86px;
+  animation: santaBounce 0.6s ease-in-out infinite;
+}
+
+@keyframes santaBounce {
+  0%, 100% { transform: translateY(0) rotate(-1.5deg); }
+  50% { transform: translateY(-4px) rotate(1.5deg); }
+}
+
+.s-leg-front {
+  transform-origin: 62px 88px;
+  animation: legSwingA 0.6s ease-in-out infinite;
+}
+
+.s-leg-back {
+  transform-origin: 48px 88px;
+  animation: legSwingB 0.6s ease-in-out infinite;
+}
+
+@keyframes legSwingA {
+  0%, 100% { transform: rotate(-18deg); }
+  50% { transform: rotate(20deg); }
+}
+
+@keyframes legSwingB {
+  0%, 100% { transform: rotate(20deg); }
+  50% { transform: rotate(-18deg); }
+}
+
+.s-arm-front {
+  transform-origin: 70px 58px;
+  animation: armSwingA 0.6s ease-in-out infinite;
+}
+
+.s-arm-back {
+  transform-origin: 40px 58px;
+  animation: armSwingB 0.6s ease-in-out infinite;
+}
+
+@keyframes armSwingA {
+  0%, 100% { transform: rotate(-14deg); }
+  50% { transform: rotate(18deg); }
+}
+
+@keyframes armSwingB {
+  0%, 100% { transform: rotate(18deg); }
+  50% { transform: rotate(-14deg); }
+}
+
+.gift-toss {
+  position: absolute;
+  top: 28px;
+  right: -4px;
+  font-size: 20px;
+  opacity: 0;
+  animation: giftArc 4.8s ease-out infinite;
+}
+
+@keyframes giftArc {
+  0%, 72% { transform: translate(0, 0) scale(0.5) rotate(0deg); opacity: 0; }
+  78% { opacity: 1; }
+  90% { transform: translate(34px, -58px) scale(1.1) rotate(140deg); opacity: 1; }
+  100% { transform: translate(58px, 10px) scale(0.85) rotate(260deg); opacity: 0; }
+}
+
+/* ===================================================
+   SHIMMER TEXT & BUTTONS
+=================================================== */
+.shimmer-text {
+  background: linear-gradient(
+    90deg,
+    #d4af37 0%,
+    #fff3c4 28%,
+    #f8e3a3 50%,
+    #d4af37 72%,
+    #fff3c4 100%
+  );
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: goldShimmer 4.5s linear infinite;
+}
+
+@keyframes goldShimmer {
+  0% { background-position: 0% center; }
+  100% { background-position: 220% center; }
+}
+
+.gold-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 32px;
+  border: none;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 52%, var(--gold-deep) 100%);
+  color: var(--burgundy);
+  font-size: 14.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(255, 243, 196, 0.45) inset;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.gold-cta-btn:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 14px 32px rgba(212, 175, 55, 0.28), 0 0 0 1px rgba(255, 243, 196, 0.7) inset;
+}
+
+.gold-cta-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.outline-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border-radius: 999px;
+  border: 1px solid rgba(248, 227, 163, 0.45);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--gold-light);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+}
+
+.outline-pill-btn:hover {
+  transform: translateY(-2px);
+  background: rgba(248, 227, 163, 0.14);
+  border-color: var(--gold-light);
+}
+
+/* ===================================================
+   MAIN LAYOUT
+=================================================== */
+.app-main {
+  position: relative;
+  z-index: 10;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 84px 20px 64px;
+}
+
+/* ===================================================
+   VIEW 1: ENTRY / ROLE SELECTION
+=================================================== */
+.entry-view {
+  width: 100%;
+  max-width: 960px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: fadeUp 0.75s ease;
+}
+
+.entry-view[hidden],
+.envelope-view[hidden],
+.card-view[hidden] {
+  display: none;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.season-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--glass-border);
+  background: var(--glass);
+  color: var(--gold-light);
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  backdrop-filter: blur(12px);
+  margin-bottom: 18px;
+}
+
+.hero-script {
+  margin: 0 0 10px;
+  font-family: var(--font-script);
+  font-size: clamp(3.1rem, 8.5vw, 5.2rem);
+  font-weight: 400;
+  line-height: 1.08;
+  filter: drop-shadow(0 6px 24px rgba(0, 0, 0, 0.42));
+}
+
+.inst-title {
+  margin: 0 0 8px;
+  font-family: var(--font-serif);
+  font-size: clamp(1.05rem, 2.5vw, 1.35rem);
+  font-weight: 600;
+  color: var(--text-main);
+  letter-spacing: 0.02em;
+}
+
+.inst-sub {
+  margin: 0 0 10px;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold-light);
+  opacity: 0.9;
+}
+
+.entry-hint {
+  margin: 0 0 28px;
+  font-size: 14.5px;
+  color: var(--text-soft);
+  max-width: 560px;
+}
+
+/* 3-Column Glass Pill Input Bar */
+.pill-form-grid {
+  width: 100%;
+  max-width: 880px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.pill-field {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 18px;
+  border-radius: 999px;
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.pill-field:focus-within {
+  border-color: var(--gold-light);
+  box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.22);
+}
+
+.pill-icon {
+  font-size: 15px;
+  flex-shrink: 0;
+}
+
+.pill-field input,
+.pill-field select {
+  width: 100%;
+  border: none;
+  background: transparent;
+  color: var(--text-main);
+  font-size: 13.5px;
+  font-weight: 500;
+  outline: none;
+  min-width: 0;
+}
+
+.pill-field input::placeholder {
+  color: rgba(207, 216, 212, 0.65);
+}
+
+.pill-field select option {
+  background: #06261d;
+  color: #f9f6ee;
+}
+
+/* Countdown Panel */
+.countdown-panel {
+  margin-top: 30px;
+  padding: 20px 28px;
+  border-radius: 20px;
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  min-width: min(92vw, 440px);
+}
+
+.countdown-kicker {
+  margin: 0 0 12px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  color: var(--gold-light);
+  opacity: 0.9;
+}
+
+.countdown-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.cd-box {
+  padding: 10px 8px;
+  border-radius: 12px;
+  background: rgba(3, 18, 14, 0.55);
+  border: 1px solid rgba(212, 175, 55, 0.25);
+}
+
+.cd-num {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: clamp(1.5rem, 3.8vw, 2rem);
+  font-weight: 700;
+  color: var(--gold-light);
+  line-height: 1.1;
+}
+
+.cd-lbl {
+  display: block;
+  margin-top: 4px;
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--text-soft);
+}
+
+/* ===================================================
+   VIEW 2: 3D WAX-SEALED ENVELOPE
+=================================================== */
+.envelope-view {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-height: 60vh;
+}
+
+.unseal-hint {
+  margin: 0 0 42px;
+  font-size: 14px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold-light);
+  animation: pulseHint 1.4s ease-in-out infinite;
+}
+
+@keyframes pulseHint {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+.envelope-stage {
+  perspective: 1200px;
+}
+
+.envelope {
+  position: relative;
+  width: min(88vw, 370px);
+  height: min(58vw, 240px);
+  transform-style: preserve-3d;
+  filter: drop-shadow(0 28px 46px rgba(0, 0, 0, 0.55));
+}
+
+.env-back {
+  position: absolute;
+  inset: 0;
+  border-radius: 10px;
+  background: linear-gradient(155deg, #6b1424, #3d0913);
+  border: 1px solid rgba(212, 175, 55, 0.45);
+}
+
+.env-card {
+  position: absolute;
+  left: 7%;
+  right: 7%;
+  bottom: 10%;
+  height: 82%;
+  padding: 18px;
+  border-radius: 8px;
+  background: linear-gradient(180deg, #fffdf7, #f5ebd4);
+  border: 1.5px solid var(--gold);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #2b211a;
+  z-index: 2;
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.45s;
+}
+
+.envelope.opening .env-card {
+  transform: translateY(-76px) scale(1.03);
+}
+
+.env-card-script {
+  margin: 0 0 6px;
+  font-family: var(--font-script);
+  font-size: 2rem;
+  color: #8f1c31;
+}
+
+.env-card-sub {
+  margin: 0 0 6px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #8f6b18;
+}
+
+.env-card-name {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 14px;
+  font-weight: 600;
+  color: #2b211a;
+}
+
+.env-left,
+.env-right,
+.env-bottom {
+  position: absolute;
+  inset: 0;
+  border-radius: 10px;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.env-left {
+  background: linear-gradient(125deg, #8b1b2d, #560d19);
+  clip-path: polygon(0 0, 52% 52%, 0 100%);
+}
+
+.env-right {
+  background: linear-gradient(235deg, #821729, #4f0b17);
+  clip-path: polygon(100% 0, 48% 52%, 100% 100%);
+}
+
+.env-bottom {
+  background: linear-gradient(180deg, #981e32, #5e0f1c);
+  clip-path: polygon(0 100%, 50% 48%, 100% 100%);
+  border-top: 1px solid rgba(212, 175, 55, 0.35);
+}
+
+.env-flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 58%;
+  background: linear-gradient(180deg, #a12237, #681120);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform-origin: top center;
+  transform: rotateX(0deg);
+  transition: transform 0.65s cubic-bezier(0.4, 0, 0.2, 1), z-index 0s linear 0.3s;
+  z-index: 5;
+}
+
+.envelope.opening .env-flap {
+  transform: rotateX(180deg);
+  z-index: 1;
+}
+
+.env-seal {
+  position: absolute;
+  top: 52%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 6;
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 28px;
+  background: radial-gradient(circle at 30% 25%, #fff3c4, #d4af37 52%, #8e6914 100%);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5), 0 0 0 4px rgba(212, 175, 55, 0.26);
+  transition: transform 0.4s ease, opacity 0.4s ease;
+}
+
+.envelope.opening .env-seal {
+  transform: translate(-50%, -50%) scale(1.45);
+  opacity: 0;
+}
+
+/* ===================================================
+   MAGIC CHRISTMAS TREE CONSTELLATION OVERLAY
+=================================================== */
+.magic-sky {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 50% 45%, #114e3a 0%, #052017 55%, #020c09 100%);
+  opacity: 1;
+  transition: opacity 0.55s ease;
+}
+
+.magic-sky[hidden] {
+  display: none;
+}
+
+.magic-sky.fade-out {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.magic-rings {
+  position: absolute;
+  width: 340px;
+  height: 340px;
+  display: grid;
+  place-items: center;
+}
+
+.ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1.5px dashed rgba(248, 227, 163, 0.35);
+}
+
+.ring-1 { width: 220px; height: 220px; animation: spinRing 9s linear infinite; }
+.ring-2 { width: 280px; height: 280px; border-color: rgba(212, 175, 55, 0.22); animation: spinRing 13s linear infinite reverse; }
+.ring-3 { width: 340px; height: 340px; border-style: dotted; animation: spinRing 18s linear infinite; }
+
+@keyframes spinRing {
+  to { transform: rotate(360deg); }
+}
+
+.magic-tree-wrap {
+  position: relative;
+  z-index: 2;
+  filter: drop-shadow(0 0 28px rgba(248, 227, 163, 0.35));
+}
+
+.tree-star {
+  transform-origin: 90px 34px;
+  animation: starPop 0.9s cubic-bezier(0.22, 1, 0.36, 1) both, starPulse 1.4s ease-in-out 0.9s infinite;
+}
+
+.tree-tier {
+  opacity: 0;
+  transform-origin: 90px 140px;
+  animation: tierBloom 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.tier-3 { animation-delay: 0.12s; }
+.tier-2 { animation-delay: 0.36s; }
+.tier-1 { animation-delay: 0.6s; }
+
+.tree-orb {
+  opacity: 0;
+  animation: orbGlow 0.5s ease 0.9s forwards, bulbTwinkle 1.6s ease-in-out 1.4s infinite;
+}
+
+@keyframes tierBloom {
+  from { opacity: 0; transform: scale(0.7) translateY(18px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes starPop {
+  from { opacity: 0; transform: scale(0.2) rotate(-40deg); }
+  to { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+
+@keyframes starPulse {
+  0%, 100% { filter: drop-shadow(0 0 6px #f8e3a3); }
+  50% { filter: drop-shadow(0 0 18px #fff3c4); }
+}
+
+@keyframes orbGlow {
+  to { opacity: 1; }
+}
+
+.magic-caption {
+  position: relative;
+  z-index: 2;
+  margin: 22px 0 0;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  color: var(--gold-light);
+  animation: fadeUp 0.8s ease 0.5s both;
+}
+
+/* ===================================================
+   VIEW 3: OPENED ROLE-SPECIFIC INVITATION CARD
+=================================================== */
+.card-view {
+  width: 100%;
+  max-width: 780px;
+  animation: fadeUp 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.card-topbar {
+  margin-bottom: 14px;
+  display: flex;
+  justify-content: flex-start;
+}
+
+.back-link {
+  background: none;
+  border: none;
+  padding: 6px 4px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: rgba(248, 227, 163, 0.88);
+  cursor: pointer;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.back-link:hover {
+  color: #fff8df;
+  transform: translateX(-3px);
+}
+
+.invitation-card {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(32px, 5vw, 52px) clamp(22px, 5vw, 48px);
+  border-radius: 26px;
+  border: 1px solid rgba(212, 175, 55, 0.42);
+  box-shadow: 0 28px 64px rgba(0, 0, 0, 0.52);
+  text-align: center;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+/* Role-Specific Gradients */
+.invitation-card.role-hod {
+  background:
+    radial-gradient(circle at 0% 0%, rgba(212, 175, 55, 0.14), transparent 46%),
+    linear-gradient(155deg, #4f121e 0%, #2c0c14 55%, #16090c 100%);
+}
+
+.invitation-card.role-lecturers {
+  background:
+    radial-gradient(circle at 100% 0%, rgba(212, 175, 55, 0.16), transparent 48%),
+    linear-gradient(155deg, #0d4b38 0%, #072d22 55%, #041913 100%);
+}
+
+.invitation-card.role-students {
+  background:
+    radial-gradient(circle at 0% 0%, rgba(239, 71, 111, 0.26), transparent 48%),
+    radial-gradient(circle at 100% 100%, rgba(6, 214, 160, 0.16), transparent 48%),
+    linear-gradient(155deg, #4a1524 0%, #1d2c28 56%, #07251d 100%);
+}
+
+/* Moving Gold Foil Sheen */
+.invitation-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  background: radial-gradient(
+    420px circle at var(--gx, 50%) var(--gy, 50%),
+    rgba(248, 227, 163, 0.16),
+    transparent 65%
+  );
+}
+
+body.motion-on .invitation-card.tilt-active::after {
+  opacity: 1;
+}
+
+.card-glow {
+  position: absolute;
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  pointer-events: none;
+  filter: blur(48px);
+  opacity: 0.22;
+}
+
+.glow-tl { top: -80px; left: -80px; background: #d4af37; }
+.glow-br { bottom: -80px; right: -80px; background: #ef476f; }
+
+.card-badge-wrap {
+  margin-bottom: 18px;
+}
+
+.card-badge {
+  display: inline-block;
+  padding: 6px 16px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff3c4;
+}
+
+.role-hod .card-badge { color: #ffd984; border-color: rgba(255, 209, 102, 0.4); background: rgba(212, 175, 55, 0.16); }
+.role-lecturers .card-badge { color: #9ff0d6; border-color: rgba(6, 214, 160, 0.38); background: rgba(6, 214, 160, 0.14); }
+.role-students .card-badge { color: #ffc3d0; border-color: rgba(239, 71, 111, 0.4); background: rgba(239, 71, 111, 0.18); }
+
+.card-inst {
+  margin: 0 0 6px;
+  font-family: var(--font-serif);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold-light);
+}
+
+.card-unity {
+  margin: 0 0 22px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: rgba(249, 246, 238, 0.85);
+}
+
+.card-greeting {
+  margin: 0 0 8px;
+  font-family: var(--font-script);
+  font-size: clamp(2.6rem, 7vw, 4rem);
+  font-weight: 400;
+  line-height: 1.12;
+}
+
+.card-tagline {
+  margin: 0 0 22px;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 16.5px;
+  color: var(--gold-light);
+  opacity: 0.92;
+}
+
+.card-body {
+  margin: 0 auto 28px;
+  max-width: 600px;
+  font-size: 15px;
+  line-height: 1.8;
+  color: rgba(249, 246, 238, 0.88);
+}
+
+/* Event Details Grid */
+.event-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.6fr;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.event-box {
+  padding: 16px 14px;
+  border-radius: 16px;
+  background: rgba(0, 0, 0, 0.26);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+
+.event-icon {
+  font-size: 16px;
+  opacity: 0.9;
+}
+
+.event-label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  color: var(--gold-light);
+  opacity: 0.85;
+}
+
+.event-val {
+  font-size: 14px;
+  font-weight: 600;
+  color: #fffaf0;
+  line-height: 1.35;
+}
+
+/* 2x2 Highlights Chips */
+.highlights-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-bottom: 28px;
+  text-align: left;
+}
+
+.highlight-chip {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 13px;
+  color: rgba(249, 246, 238, 0.9);
+  line-height: 1.4;
+}
+
+.highlight-chip .h-star {
+  color: var(--gold-light);
+  flex-shrink: 0;
+}
+
+.card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.card-mini-links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 12px;
+  color: rgba(248, 227, 163, 0.45);
+  margin-bottom: 22px;
+}
+
+.mini-text-btn {
+  background: none;
+  border: none;
+  padding: 2px 4px;
+  color: rgba(248, 227, 163, 0.82);
+  font-size: 12px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.mini-text-btn:hover {
+  color: #fff6dc;
+}
+
+.card-signoff {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 14px;
+  color: rgba(248, 227, 163, 0.86);
+  line-height: 1.6;
+}
+
+/* ===================================================
+   MODALS
+=================================================== */
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+
+.modal[hidden] {
+  display: none;
+}
+
+.modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(2, 10, 8, 0.78);
+  backdrop-filter: blur(6px);
+}
+
+.modal-panel {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 28px 24px;
+  border-radius: 22px;
+  background: linear-gradient(165deg, #0b3a2c, #041913);
+  color: var(--text-main);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 28px 60px rgba(0, 0, 0, 0.55);
+}
+
+.modal-panel.modal-wide {
+  max-width: 560px;
+}
+
+.modal-close {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--gold-light);
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.modal-kicker {
+  margin: 0 0 4px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold-light);
+}
+
+.modal-title {
+  margin: 0 0 16px;
+  font-family: var(--font-serif);
+  font-size: 1.4rem;
+  color: #fff6dc;
+}
+
+.modal-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.modal-form.two-col {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.span-2 {
+  grid-column: span 2;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.field span {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--gold-light);
+}
+
+.field input,
+.field select,
+.field textarea {
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(212, 175, 55, 0.34);
+  background: rgba(3, 18, 14, 0.68);
+  color: var(--text-main);
+  font-size: 13.5px;
+  outline: none;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  border-color: var(--gold-light);
+}
+
+.radio-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.radio-pill {
+  flex: 1;
+  min-width: 130px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  background: rgba(3, 18, 14, 0.55);
+  font-size: 12.5px;
+  cursor: pointer;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 6px;
+}
+
+.rsvp-success {
+  text-align: center;
+  padding: 12px 6px 4px;
+}
+
+.success-star { font-size: 36px; margin-bottom: 6px; }
+.rsvp-success h4 { margin: 0 0 8px; font-family: var(--font-serif); color: var(--gold-light); font-size: 1.3rem; }
+.rsvp-success p { margin: 0 0 8px; font-size: 14px; color: var(--text-main); }
+.rsvp-success .success-sub { color: var(--text-soft); margin-bottom: 18px; }
+
+.share-links-box {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px dashed rgba(212, 175, 55, 0.32);
+}
+
+.share-heading {
+  margin: 0 0 10px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold-light);
+}
+
+.share-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.share-chip {
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(212, 175, 55, 0.42);
+  background: rgba(212, 175, 55, 0.12);
+  color: var(--gold-light);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.share-chip:hover {
+  background: var(--gold);
+  color: var(--burgundy);
+}
+
+/* Countdown Complete Celebration Alert */
+.celebration-panel {
+  max-width: 500px;
+  text-align: center;
+  padding: 36px 30px;
+  border: 1.5px solid var(--gold-light);
+  background:
+    radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.24), transparent 58%),
+    linear-gradient(165deg, #104936 0%, #07261c 58%, #2e0d16 100%);
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.65), 0 0 42px rgba(248, 227, 163, 0.2);
+}
+
+.celeb-icon {
+  font-size: 38px;
+  letter-spacing: 0.14em;
+  margin-bottom: 10px;
+  animation: celebBounce 1.2s ease-in-out infinite;
+}
+
+@keyframes celebBounce {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-6px) scale(1.06); }
+}
+
+.celeb-title {
+  margin: 4px 0 12px;
+  font-family: var(--font-script);
+  font-size: clamp(2.8rem, 7vw, 3.8rem);
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+.celeb-msg {
+  margin: 0 0 22px;
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: rgba(249, 246, 238, 0.92);
+}
+
+.celeb-msg strong {
+  color: var(--gold-light);
+}
+
+.celeb-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.celeb-audio-note {
+  margin: 14px 0 0;
+  font-size: 12px;
+  color: rgba(248, 227, 163, 0.78);
+}
+
+.toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(18px);
+  z-index: 150;
+  padding: 10px 20px;
+  border-radius: 999px;
+  background: #0d4b38;
+  color: var(--gold-light);
+  border: 1px solid rgba(212, 175, 55, 0.55);
+  font-size: 13px;
+  font-weight: 500;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.top-link {
+  text-decoration: none;
+}
+
+/* ===================================================
+   ADMIN DASHBOARD (admin.html)
+=================================================== */
+.admin-shell {
+  position: relative;
+  z-index: 10;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 58px 20px 60px;
+}
+
+.admin-login-card {
+  width: 100%;
+  max-width: 420px;
+  padding: 36px 30px;
+  border-radius: 24px;
+  text-align: center;
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 28px 60px rgba(0, 0, 0, 0.5);
+}
+
+.admin-login-card[hidden],
+.admin-dashboard[hidden] {
+  display: none;
+}
+
+.admin-script {
+  margin: 4px 0 6px;
+  font-family: var(--font-script);
+  font-size: 3rem;
+  font-weight: 400;
+  line-height: 1.08;
+}
+
+.admin-sub {
+  margin: 0 0 6px;
+  font-family: var(--font-serif);
+  font-size: 14px;
+  color: var(--gold-light);
+}
+
+.admin-note {
+  margin: 0 0 22px;
+  font-size: 13px;
+  color: var(--text-soft);
+  line-height: 1.5;
+}
+
+.admin-login-card .modal-form {
+  text-align: left;
+}
+
+.admin-error {
+  margin: 0;
+  font-size: 12.5px;
+  color: #ff99ac;
+  background: rgba(239, 71, 111, 0.14);
+  border: 1px solid rgba(239, 71, 111, 0.35);
+  border-radius: 8px;
+  padding: 8px 12px;
+}
+
+.admin-btn-full {
+  width: 100%;
+}
+
+.admin-login-footer {
+  margin-top: 18px;
+}
+
+.admin-dashboard {
+  width: 100%;
+  max-width: 1040px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin-top: 6px;
+}
+
+.admin-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.admin-kicker {
+  margin: 0 0 4px;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold-light);
+  opacity: 0.9;
+}
+
+.admin-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1.7rem, 3.8vw, 2.3rem);
+  font-weight: 700;
+}
+
+.admin-header-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+
+.stat-card {
+  padding: 18px 20px;
+  border-radius: 16px;
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(12px);
+}
+
+.stat-label {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-soft);
+  margin-bottom: 6px;
+}
+
+.stat-value {
+  font-family: var(--font-serif);
+  font-size: 1.9rem;
+  color: var(--gold-light);
+}
+
+.stat-value.stat-sm {
+  font-size: 1.25rem;
+}
+
+.admin-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  gap: 18px;
+}
+
+.admin-card {
+  padding: 24px 24px;
+  border-radius: 20px;
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(12px);
+}
+
+.admin-card-title {
+  margin: 0 0 16px;
+  font-family: var(--font-serif);
+  font-size: 1.3rem;
+  color: #fff6dc;
+}
+
+.two-col-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.admin-helper {
+  margin: 16px 0 0;
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--text-soft);
+}
+
+.admin-helper code {
+  background: rgba(255, 255, 255, 0.08);
+  padding: 1px 6px;
+  border-radius: 4px;
+  color: var(--gold-light);
+}
+
+.rsvp-header-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.rsvp-toolbar {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.adm-select {
+  padding: 10px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--glass-border);
+  background: rgba(3, 18, 14, 0.78);
+  color: var(--text-main);
+  font-size: 13px;
+  outline: none;
+}
+
+.danger-pill {
+  border-color: rgba(239, 71, 111, 0.48);
+  color: #ffadb9;
+}
+
+.danger-pill:hover {
+  background: rgba(239, 71, 111, 0.18);
+  border-color: #ef476f;
+}
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.rsvp-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  min-width: 640px;
+}
+
+.rsvp-table th,
+.rsvp-table td {
+  padding: 11px 12px;
+  text-align: left;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.rsvp-table th {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold-light);
+}
+
+.rsvp-table td {
+  color: rgba(249, 246, 238, 0.9);
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  background: rgba(6, 214, 160, 0.16);
+  color: #9ff0d6;
+  border: 1px solid rgba(6, 214, 160, 0.35);
+}
+
+.empty-msg {
+  margin: 16px 0 4px;
+  text-align: center;
+  font-size: 13.5px;
+  color: var(--text-soft);
+}
+
+/* Data Storage Space Panel */
+.storage-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.storage-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  border: 1px solid var(--glass-border);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--gold-light);
+}
+
+.storage-badge.online {
+  border-color: rgba(6, 214, 160, 0.45);
+  background: rgba(6, 214, 160, 0.14);
+  color: #9ff0d6;
+}
+
+.storage-badge.local {
+  border-color: rgba(255, 209, 102, 0.45);
+  background: rgba(255, 209, 102, 0.12);
+  color: #ffe399;
+}
+
+.storage-meter-wrap {
+  padding: 16px 18px;
+  border-radius: 14px;
+  background: rgba(3, 18, 14, 0.56);
+  border: 1px solid rgba(212, 175, 55, 0.25);
+  margin-bottom: 16px;
+}
+
+.storage-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-main);
+  margin-bottom: 8px;
+}
+
+.storage-bar-track {
+  width: 100%;
+  height: 11px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.09);
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+
+.storage-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #06d6a0 0%, #f8e3a3 60%, #d4af37 100%);
+  transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.storage-details {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  font-size: 12px;
+  color: var(--text-soft);
+}
+
+.storage-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.file-btn {
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+@media (max-width: 820px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .admin-grid,
+  .two-col-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ===================================================
+   RESPONSIVE & REDUCED MOTION
+=================================================== */
+@media (max-width: 820px) {
+  body {
+    background-attachment: scroll;
+  }
+
+  .pill-field input,
+  .pill-field select,
+  .field input,
+  .field select,
+  .field textarea {
+    font-size: 16px;
+  }
+
+  .santa-walker {
+    width: 76px;
+    height: 88px;
+  }
+
+  .walking-santa-svg {
+    width: 74px;
+    height: 86px;
+  }
+
+  .table-wrap,
+  .modal-panel {
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .pill-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .event-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .event-venue {
+    grid-column: span 2;
+  }
+
+  .highlights-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .modal-form.two-col {
+    grid-template-columns: 1fr;
+  }
+
+  .span-2 {
+    grid-column: span 1;
+  }
+
+  .top-controls {
+    top: 20px;
+    right: 10px;
+    gap: 6px;
+  }
+
+  .top-pill {
+    padding: 6px 10px;
+    font-size: 11px;
+  }
+
+  .app-main {
+    padding-top: 78px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .santa-walker,
+  .bulb,
+  .shimmer-text,
+  .ring,
+  .s-body,
+  .s-leg-front,
+  .s-leg-back,
+  .s-arm-front,
+  .s-arm-back,
+  .gift-toss {
+    animation: none !important;
+  }
+}
+
+/* ===================================================
+   PRINT / PDF
+=================================================== */
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #201a16 !important;
+  }
+
+  .no-print,
+  #snow-canvas,
+  #stardust-canvas {
+    display: none !important;
+  }
+
+  .invitation-card {
+    background: #fdfaf2 !important;
+    color: #201a16 !important;
+    box-shadow: none !important;
+    border: 1px solid #c29b38 !important;
+  }
+
+  .shimmer-text {
+    background: none !important;
+    color: #6b1526 !important;
+    -webkit-text-fill-color: #6b1526 !important;
+  }
+
+  .card-inst,
+  .card-unity,
+  .card-tagline,
+  .card-body,
+  .event-val,
+  .highlight-chip,
+  .card-signoff {
+    color: #271f1a !important;
+  }
+
+  .event-box,
+  .highlight-chip {
+    background: #f5efe0 !important;
+    border: 1px solid #d4af37 !important;
+  }
+}
+
+</style>
 </head>
-<body>
-  <div id="root"></div>
+<body class="motion-on">
+  <!-- Twinkling Top Fairy Lights Strip (16 bulbs) -->
+  <div class="fairy-lights no-print" aria-hidden="true">
+    <span class="bulb b-gold"></span>
+    <span class="bulb b-rose"></span>
+    <span class="bulb b-emerald"></span>
+    <span class="bulb b-cream"></span>
+    <span class="bulb b-gold"></span>
+    <span class="bulb b-rose"></span>
+    <span class="bulb b-emerald"></span>
+    <span class="bulb b-cream"></span>
+    <span class="bulb b-gold"></span>
+    <span class="bulb b-rose"></span>
+    <span class="bulb b-emerald"></span>
+    <span class="bulb b-cream"></span>
+    <span class="bulb b-gold"></span>
+    <span class="bulb b-rose"></span>
+    <span class="bulb b-emerald"></span>
+    <span class="bulb b-cream"></span>
+  </div>
+
+  <!-- Full-Screen Ambient Snowfall & Motion Stardust -->
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
+  <canvas id="stardust-canvas" aria-hidden="true"></canvas>
+
+  <!-- Roaming Santa Claus (walks around page + slips, falls, stands up & walks again; behind <main>) -->
+  <div class="santa-track no-print" aria-hidden="true">
+    <div id="santa-walker" class="santa-walker">
+      <div id="santa-bubble" class="santa-bubble" hidden>Whoaa!</div>
+      <div class="gift-toss" aria-hidden="true">🎁</div>
+      <svg class="walking-santa-svg" viewBox="0 0 110 130" width="94" height="110" fill="none">
+        <!-- Back Leg -->
+        <g class="s-leg s-leg-back">
+          <rect x="42" y="88" width="13" height="24" rx="5" fill="#9e1b30" />
+          <path d="M38 109 H56 Q60 109 60 114 V117 H38 Q35 117 35 113 Q35 109 38 109 Z" fill="#1e1916" />
+        </g>
+        <!-- Front Leg -->
+        <g class="s-leg s-leg-front">
+          <rect x="56" y="88" width="13" height="24" rx="5" fill="#c81e3a" />
+          <path d="M53 109 H71 Q76 109 76 114 V117 H53 Q50 117 50 113 Q50 109 53 109 Z" fill="#1e1916" />
+        </g>
+        <!-- Gift Sack on Back -->
+        <path d="M34 50 C14 48, 8 72, 22 86 C32 95, 44 88, 46 72 Z" fill="#8f5327" stroke="#5b3214" stroke-width="1.5" />
+        <path d="M32 50 C34 40, 42 40, 44 49" stroke="#d4af37" stroke-width="2.2" fill="none" />
+        <!-- Santa Body Bounce -->
+        <g class="s-body">
+          <!-- Back Arm -->
+          <g class="s-arm s-arm-back">
+            <path d="M40 58 L28 74" stroke="#9e1b30" stroke-width="10" stroke-linecap="round" />
+            <circle cx="27" cy="76" r="5" fill="#fffaf0" />
+          </g>
+          <!-- Coat -->
+          <path d="M36 56 C36 44, 74 44, 74 56 L78 90 C66 95, 44 95, 32 90 Z" fill="#c81e3a" />
+          <!-- White Fur Hem & Center Trim -->
+          <path d="M31 87 C44 92, 66 92, 79 87 L79 94 C66 99, 44 99, 31 94 Z" fill="#fffaf0" />
+          <rect x="51" y="48" width="8" height="40" rx="3" fill="#fffaf0" />
+          <!-- Belt & Gold Buckle -->
+          <rect x="33" y="72" width="44" height="7" rx="2" fill="#1e1916" />
+          <rect x="49" y="70" width="12" height="11" rx="2" fill="none" stroke="#f8e3a3" stroke-width="2.4" />
+          <!-- Head -->
+          <circle cx="55" cy="36" r="16" fill="#fbd2b4" />
+          <circle cx="62" cy="38" r="3" fill="#f08f8f" opacity="0.65" />
+          <circle cx="50" cy="32" r="1.8" fill="#1e1611" />
+          <circle cx="61" cy="32" r="1.8" fill="#1e1611" />
+          <!-- Beard & Mustache -->
+          <path d="M40 37 C38 56, 52 64, 68 54 C72 50, 72 40, 66 37 C61 44, 48 44, 40 37 Z" fill="#fffdf8" />
+          <path d="M48 39 C53 36, 58 36, 63 39 C59 42, 52 42, 48 39 Z" fill="#fffdf8" />
+          <circle cx="55.5" cy="36" r="2.6" fill="#e9a384" />
+          <!-- Hat -->
+          <path d="M39 27 C42 8, 62 4, 73 16 C69 18, 68 24, 68 27 Z" fill="#c81e3a" />
+          <path d="M70 15 C80 14, 84 22, 82 28" stroke="#c81e3a" stroke-width="7" stroke-linecap="round" fill="none" />
+          <circle cx="82" cy="30" r="5" fill="#fffdf8" />
+          <rect x="37" y="24" width="35" height="7" rx="3.5" fill="#fffdf8" />
+          <!-- Front Arm holding tiny gift -->
+          <g class="s-arm s-arm-front">
+            <path d="M70 58 L83 72" stroke="#c81e3a" stroke-width="10" stroke-linecap="round" />
+            <circle cx="84" cy="74" r="5" fill="#fffaf0" />
+            <rect x="81" y="75" width="14" height="14" rx="2" fill="#06d6a0" stroke="#047857" stroke-width="1.2" />
+            <path d="M88 75 V89 M81 82 H95" stroke="#f8e3a3" stroke-width="2" />
+          </g>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Top-Right Fixed Controls -->
+  <div class="top-controls no-print" aria-label="Invitation controls">
+    <button id="music-toggle" class="top-pill" type="button" aria-pressed="false" title="Play Jingle Bells">
+      <span id="music-icon">🔇</span>
+      <span id="music-label">Music Off</span>
+    </button>
+    <button id="motion-toggle" class="top-pill active" type="button" aria-pressed="true" title="Toggle Tilt Snow & 3D Motion">
+      <span>✨</span>
+      <span>Motion</span>
+    </button>
+    <a href="./admin.html" class="top-pill top-link" title="Admin Dashboard (Password Protected)">
+      <span>⚙</span>
+      <span>Admin</span>
+    </a>
+  </div>
+
+  <!-- Magic Christmas Tree Constellation Reveal Overlay -->
+  <div id="magic-sky" class="magic-sky no-print" hidden aria-hidden="true">
+    <div class="magic-rings">
+      <span class="ring ring-1"></span>
+      <span class="ring ring-2"></span>
+      <span class="ring ring-3"></span>
+    </div>
+    <div class="magic-tree-wrap">
+      <svg class="magic-tree" viewBox="0 0 180 210" width="168" height="196" fill="none">
+        <!-- Star -->
+        <path class="tree-star" d="M90 10 L96 28 L115 28 L100 39 L105 57 L90 46 L75 57 L80 39 L65 28 L84 28 Z" fill="#f8e3a3" />
+        <!-- Tier 1 -->
+        <path class="tree-tier tier-1" d="M90 46 L124 94 H56 Z" fill="#1b7f5a" stroke="#f8e3a3" stroke-width="1.4" />
+        <!-- Tier 2 -->
+        <path class="tree-tier tier-2" d="M90 78 L138 134 H42 Z" fill="#136a4a" stroke="#f8e3a3" stroke-width="1.4" />
+        <!-- Tier 3 -->
+        <path class="tree-tier tier-3" d="M90 112 L152 176 H28 Z" fill="#0d5239" stroke="#f8e3a3" stroke-width="1.4" />
+        <!-- Trunk -->
+        <rect class="tree-tier tier-3" x="78" y="176" width="24" height="22" rx="3" fill="#6b3e1e" />
+        <!-- Ornament Glows -->
+        <circle class="tree-orb" cx="90" cy="78" r="4.5" fill="#ef476f" />
+        <circle class="tree-orb" cx="72" cy="118" r="4.5" fill="#ffd166" />
+        <circle class="tree-orb" cx="108" cy="118" r="4.5" fill="#ffd166" />
+        <circle class="tree-orb" cx="58" cy="158" r="5" fill="#ef476f" />
+        <circle class="tree-orb" cx="90" cy="150" r="5" fill="#fff3c4" />
+        <circle class="tree-orb" cx="122" cy="158" r="5" fill="#06d6a0" />
+      </svg>
+    </div>
+    <p class="magic-caption">A LITTLE CHRISTMAS MAGIC FOR YOU</p>
+  </div>
+
+  <!-- ===================================================
+       MAIN APP CONTAINER
+  ==================================================== -->
+  <main class="app-main">
+    <!-- VIEW 1: ENTRY / ROLE SELECTION -->
+    <section id="entry-view" class="entry-view" aria-label="Personalize your Christmas invitation">
+      <div class="season-badge">✦ Season’s Greetings 2026 🎄</div>
+
+      <h1 class="hero-script shimmer-text">Christmas Celebration 2026</h1>
+      <p class="inst-title">Bonam Venkata Chalamayya Institute of Technology &amp; Science (Autonomous) • Amalapuram</p>
+      <p id="entry-subtitle" class="inst-sub">POLYTECHNIC WING CHRISTMAS CELEBRATION 2026 — ALL DIPLOMA BRANCHES UNITED</p>
+      <p class="entry-hint">Choose your department and role, then open your personalized festive invitation.</p>
+
+      <!-- 3-Column Pill Input Bar -->
+      <div class="pill-form-grid">
+        <label class="pill-field">
+          <span class="pill-icon" aria-hidden="true">👤</span>
+          <input
+            type="text"
+            id="guest-name-input"
+            maxlength="40"
+            placeholder="Your name (e.g., Dr. Sharma, Swaroop)"
+            autocomplete="name"
+          />
+        </label>
+
+        <label class="pill-field">
+          <span class="pill-icon" aria-hidden="true">🎓</span>
+          <select id="guest-dept-select" aria-label="Branch">
+            <option value="ALL BRANCHES" selected>ALL BRANCHES</option>
+          </select>
+        </label>
+
+        <label class="pill-field">
+          <span class="pill-icon" aria-hidden="true">👑</span>
+          <select id="guest-role-select" aria-label="Select Role">
+            <option value="" disabled>Select Role</option>
+            <option value="hod" selected>1. HODs</option>
+            <option value="lecturers">2. Lecturers &amp; Faculty</option>
+            <option value="students">3. Students</option>
+          </select>
+        </label>
+      </div>
+
+      <button id="get-invitation-btn" class="gold-cta-btn" type="button">
+        Get Invitation
+      </button>
+
+      <!-- Live Countdown Card -->
+      <div class="countdown-panel" aria-live="polite">
+        <p class="countdown-kicker" id="countdown-heading">COUNTDOWN TO CELEBRATION</p>
+        <div class="countdown-row">
+          <div class="cd-box">
+            <span class="cd-num" id="cd-days">00</span>
+            <span class="cd-lbl">Days</span>
+          </div>
+          <div class="cd-box">
+            <span class="cd-num" id="cd-hours">00</span>
+            <span class="cd-lbl">Hours</span>
+          </div>
+          <div class="cd-box">
+            <span class="cd-num" id="cd-mins">00</span>
+            <span class="cd-lbl">Mins</span>
+          </div>
+          <div class="cd-box">
+            <span class="cd-num" id="cd-secs">00</span>
+            <span class="cd-lbl">Secs</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: 3D WAX-SEALED ENVELOPE UNSEALING -->
+    <section id="envelope-view" class="envelope-view" hidden aria-label="Unsealing your invitation">
+      <p class="unseal-hint">Unsealing your festive invitation...</p>
+      <div class="envelope-stage">
+        <div id="envelope" class="envelope">
+          <div class="env-back"></div>
+          <div class="env-card">
+            <p class="env-card-script">Merry Christmas</p>
+            <p class="env-card-sub" id="env-card-sub">BVCITS • Polytechnic Wing</p>
+            <p class="env-card-name" id="env-card-name">Respected Head of the Department</p>
+          </div>
+          <div class="env-left"></div>
+          <div class="env-right"></div>
+          <div class="env-bottom"></div>
+          <div class="env-flap"></div>
+          <div class="env-seal" aria-hidden="true">🎄</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: OPENED ROLE-SPECIFIC INVITATION CARD -->
+    <section id="card-view" class="card-view" hidden aria-label="Personalized Christmas invitation">
+      <div class="card-topbar no-print">
+        <button id="back-btn" class="back-link" type="button">← Back to Role Selection</button>
+      </div>
+
+      <article id="invitation-card" class="invitation-card role-hod">
+        <span class="card-glow glow-tl" aria-hidden="true"></span>
+        <span class="card-glow glow-br" aria-hidden="true"></span>
+
+        <div class="card-badge-wrap">
+          <span id="card-badge" class="card-badge">GUEST OF HONOR • HEADS OF DIPLOMA DEPARTMENTS</span>
+        </div>
+
+        <p class="card-inst">BONAM VENKATA CHALAMAYYA INSTITUTE OF TECHNOLOGY &amp; SCIENCE (AUTONOMOUS) • AMALAPURAM</p>
+        <p id="card-unity" class="card-unity">Polytechnic Wing Christmas Celebration 2026 — ALL DIPLOMA BRANCHES United</p>
+
+        <h2 id="card-greeting" class="card-greeting shimmer-text">Respected Head of the Department</h2>
+        <p id="card-tagline" class="card-tagline">With gratitude for your inspiring leadership</p>
+
+        <p id="card-body" class="card-body"></p>
+
+        <!-- Event Details Grid -->
+        <div class="event-grid">
+          <div class="event-box">
+            <span class="event-icon" aria-hidden="true">📅</span>
+            <span class="event-label">DATE</span>
+            <span class="event-val" id="ev-date">22 Dec 2026</span>
+          </div>
+          <div class="event-box">
+            <span class="event-icon" aria-hidden="true">🕒</span>
+            <span class="event-label">TIME</span>
+            <span class="event-val" id="ev-time">2:00 pm IST</span>
+          </div>
+          <div class="event-box event-venue">
+            <span class="event-icon" aria-hidden="true">✦</span>
+            <span class="event-label">VENUE</span>
+            <span class="event-val" id="ev-venue">BVCITS CAMPUS GROUNDS, AMALAPURAM</span>
+          </div>
+        </div>
+
+        <!-- 2x2 Role Highlights -->
+        <div id="highlights-grid" class="highlights-grid"></div>
+
+        <!-- Card Footer Actions -->
+        <div class="card-actions no-print">
+          <button id="rsvp-open-btn" class="gold-cta-btn" type="button">
+            🎉 Confirm Attendance (RSVP)
+          </button>
+          <button id="copy-share-btn" class="outline-pill-btn" type="button">
+            ⧉ Copy Share Invite
+          </button>
+        </div>
+
+        <div class="card-mini-links no-print">
+          <button id="add-calendar-btn" class="mini-text-btn" type="button">Add to Calendar (.ics)</button>
+          <span aria-hidden="true">•</span>
+          <button id="print-btn" class="mini-text-btn" type="button">Print / Save PDF</button>
+        </div>
+
+        <p id="card-signoff" class="card-signoff"></p>
+      </article>
+    </section>
+  </main>
+
+  <!-- RSVP Modal -->
+  <div id="rsvp-modal" class="modal no-print" role="dialog" aria-modal="true" aria-labelledby="rsvp-title" hidden>
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-panel">
+      <button class="modal-close" type="button" aria-label="Close" data-close-modal>&times;</button>
+      <p class="modal-kicker">Season’s RSVP</p>
+      <h3 id="rsvp-title" class="modal-title">Confirm Attendance</h3>
+      <form id="rsvp-form" class="modal-form">
+        <label class="field">
+          <span>Name</span>
+          <input type="text" id="rsvp-name" placeholder="Your name" />
+        </label>
+        <label class="field">
+          <span>Branch</span>
+          <input type="text" id="rsvp-dept" value="ALL BRANCHES" readonly />
+        </label>
+        <label class="field">
+          <span>Role</span>
+          <select id="rsvp-role">
+            <option value="HODs">HODs</option>
+            <option value="Lecturers & Faculty">Lecturers &amp; Faculty</option>
+            <option value="Students">Students</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Attendance</span>
+          <div class="radio-row">
+            <label class="radio-pill">
+              <input type="radio" name="attendance" value="Gladly Attending" checked />
+              <span>Attending 🎉</span>
+            </label>
+            <label class="radio-pill">
+              <input type="radio" name="attendance" value="Sending Wishes" />
+              <span>Sending Wishes</span>
+            </label>
+          </div>
+        </label>
+        <label class="field">
+          <span>Message (Optional)</span>
+          <textarea id="rsvp-message" rows="3" placeholder="Merry Christmas to all!"></textarea>
+        </label>
+        <div class="modal-actions">
+          <button type="submit" class="gold-cta-btn">Submit RSVP</button>
+          <button type="button" id="copy-rsvp-btn" class="outline-pill-btn">Copy for WhatsApp</button>
+        </div>
+      </form>
+      <div id="rsvp-success" class="rsvp-success" hidden>
+        <div class="success-star">🎄</div>
+        <h4>Thank You!</h4>
+        <p id="rsvp-summary"></p>
+        <p class="success-sub">See you at the celebration! Merry Christmas!</p>
+        <button type="button" class="gold-cta-btn" data-close-modal>Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Countdown Complete Celebration Alert Modal -->
+  <div id="celebration-alert" class="modal celebration-modal no-print" role="alertdialog" aria-modal="true" aria-labelledby="celeb-title" hidden>
+    <div class="modal-backdrop" data-close-celeb></div>
+    <div class="modal-panel celebration-panel">
+      <div class="celeb-icon" aria-hidden="true">🎄🔔🎉</div>
+      <p class="modal-kicker">Countdown Complete!</p>
+      <h3 id="celeb-title" class="celeb-title shimmer-text">Merry Christmas!</h3>
+      <p class="celeb-msg">
+        The countdown is over — <strong>BVCITS Polytechnic Christmas Celebration 2026</strong> has
+        officially begun! Join everyone at <span id="celeb-venue">BVCITS CAMPUS GROUNDS, AMALAPURAM</span>.
+      </p>
+      <div class="celeb-actions">
+        <button id="celeb-music-btn" class="gold-cta-btn" type="button">♫ Play Christmas Music</button>
+        <button id="celeb-close-btn" class="outline-pill-btn" type="button" data-close-celeb>Let’s Celebrate!</button>
+      </div>
+      <p id="celeb-audio-note" class="celeb-audio-note" hidden>
+        Tap “Play Christmas Music” if your browser paused autoplay.
+      </p>
+    </div>
+  </div>
+
+  <div id="toast" class="toast no-print" role="status" aria-live="polite"></div>
+
   <script>
-    async function loadPreview() {
-      const response = await fetch('./BVCITS_Christmas_Invitation_Unique_Animation.jsx', { cache: 'no-cache' });
-      if (!response.ok) throw new Error(`Preview source unavailable: ${response.status}`);
-      let source = await response.text();
-      const sourceStart = source.indexOf('const INSTITUTE_NAME');
-      source = sourceStart >= 0 ? source.slice(sourceStart) : source;
-      source = source.replace(/export\s+default\s+function\s+App/, 'function App');
-      if (source.startsWith('import ') || /\bimport\s/.test(source)) {
-        throw new Error('Import statements were not removed from preview source');
-      }
+(() => {
+  'use strict';
 
-      const iconNames = [
-        'User','GraduationCap','Crown','Gift','ChevronDown','ArrowRight','ArrowLeft',
-        'Settings','Volume2','VolumeX','Copy','PartyPopper','CheckCircle2','X',
-        'Sparkles','Calendar','Clock','MapPin'
-      ];
-      const iconSymbols = {
-        User: '👤', GraduationCap: '🎓', Crown: '👑', Gift: '🎁', ChevronDown: '⌄',
-        ArrowRight: '→', ArrowLeft: '←', Settings: '⚙', Volume2: '🔊', VolumeX: '🔇',
-        Copy: '⧉', PartyPopper: '🎉', CheckCircle2: '✓', X: '×', Sparkles: '✦',
-        Calendar: '▣', Clock: '◷', MapPin: '⌖'
+  const STORAGE_KEY = 'bvcits_poly_xmas_cfg_v3';
+  const RSVP_KEY = 'bvcits_poly_xmas_rsvps_v1';
+  const VALID_ROLES = ['hod', 'lecturers', 'students'];
+  const IS_STATIC_HOST =
+    location.protocol === 'file:' ||
+    location.hostname.endsWith('github.io') ||
+    location.hostname.endsWith('netlify.app') ||
+    location.hostname.endsWith('vercel.app');
+
+  const DEFAULT_CFG = {
+    date: '2026-12-22',
+    time: '14:00',
+    venue: 'BVCITS CAMPUS GROUNDS, AMALAPURAM',
+    subtitle: 'POLYTECHNIC WING CHRISTMAS CELEBRATION 2026 — ALL DIPLOMA BRANCHES UNITED',
+  };
+
+  let cfg = loadConfig();
+  let motionEnabled = true;
+  let audioCtx = null;
+  let musicTimer = null;
+  let musicPlaying = false;
+
+  // Motion state
+  let targetNX = 0;
+  let targetNY = 0;
+  let motionNX = 0;
+  let motionNY = 0;
+  let snowWind = 0;
+  let lastPX = null;
+  let lastSparkTime = 0;
+
+  // Elements
+  const entryView = document.getElementById('entry-view');
+  const envelopeView = document.getElementById('envelope-view');
+  const cardView = document.getElementById('card-view');
+  const envelopeEl = document.getElementById('envelope');
+  const magicSky = document.getElementById('magic-sky');
+  const invitationCard = document.getElementById('invitation-card');
+
+  const nameInput = document.getElementById('guest-name-input');
+  const deptSelect = document.getElementById('guest-dept-select');
+  const roleSelect = document.getElementById('guest-role-select');
+  const getInviteBtn = document.getElementById('get-invitation-btn');
+  const backBtn = document.getElementById('back-btn');
+
+  const musicToggle = document.getElementById('music-toggle');
+  const musicIcon = document.getElementById('music-icon');
+  const musicLabel = document.getElementById('music-label');
+  const motionToggle = document.getElementById('motion-toggle');
+
+  const rsvpModal = document.getElementById('rsvp-modal');
+  const rsvpForm = document.getElementById('rsvp-form');
+  const rsvpSuccess = document.getElementById('rsvp-success');
+  const rsvpSummary = document.getElementById('rsvp-summary');
+  const rsvpName = document.getElementById('rsvp-name');
+  const rsvpDept = document.getElementById('rsvp-dept');
+  const rsvpRole = document.getElementById('rsvp-role');
+  const rsvpMessage = document.getElementById('rsvp-message');
+  const copyRsvpBtn = document.getElementById('copy-rsvp-btn');
+  const toastEl = document.getElementById('toast');
+
+  /* ===================================================
+     CONFIG & FORMATTING
+  =================================================== */
+  function loadConfig() {
+    let saved = {};
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) saved = JSON.parse(raw);
+    } catch {
+      saved = {};
+    }
+    const params = new URLSearchParams(window.location.search);
+    const merged = { ...DEFAULT_CFG, ...saved };
+    if (params.has('d')) merged.date = params.get('d');
+    if (params.has('t')) merged.time = params.get('t');
+    if (params.has('v')) merged.venue = params.get('v');
+    if (params.has('sub')) merged.subtitle = params.get('sub');
+    return merged;
+  }
+
+  function saveConfig(next) {
+    cfg = { ...DEFAULT_CFG, ...next };
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(cfg));
+    } catch {
+      // Ignore storage errors
+    }
+  }
+
+  function formatDate(dateStr) {
+    const [y, m, d] = (dateStr || '2026-12-22').split('-').map(Number);
+    if (!y || !m || !d) return dateStr;
+    return new Date(y, m - 1, d).toLocaleDateString('en-GB', {
+      day: 'numeric',
+      month: 'short',
+      year: 'numeric',
+    });
+  }
+
+  function formatTime(timeStr) {
+    const [hh, mm] = (timeStr || '14:00').split(':').map(Number);
+    if (Number.isNaN(hh) || Number.isNaN(mm)) return timeStr;
+    const t = new Date(2026, 11, 22, hh, mm).toLocaleTimeString('en-IN', {
+      hour: 'numeric',
+      minute: '2-digit',
+      hour12: true,
+    });
+    return `${t.toLowerCase()} IST`;
+  }
+
+  function getEventDateTime() {
+    const [y, m, d] = (cfg.date || '2026-12-22').split('-').map(Number);
+    const [hh, mm] = (cfg.time || '14:00').split(':').map(Number);
+    return new Date(y, (m || 12) - 1, d || 22, Number.isNaN(hh) ? 14 : hh, Number.isNaN(mm) ? 0 : mm, 0);
+  }
+
+  function pad(n) {
+    return String(Math.max(0, n)).padStart(2, '0');
+  }
+
+  function buildShareUrl(roleOverride) {
+    const role = roleOverride || roleSelect.value || 'hod';
+    const url = new URL(window.location.href);
+    url.search = '';
+    url.searchParams.set('guest', role);
+    if (nameInput.value.trim()) url.searchParams.set('name', nameInput.value.trim());
+    if (deptSelect.value) url.searchParams.set('branch', deptSelect.value);
+    if (cfg.date !== DEFAULT_CFG.date) url.searchParams.set('d', cfg.date);
+    if (cfg.time !== DEFAULT_CFG.time) url.searchParams.set('t', cfg.time);
+    if (cfg.venue !== DEFAULT_CFG.venue) url.searchParams.set('v', cfg.venue);
+    if (cfg.subtitle !== DEFAULT_CFG.subtitle) url.searchParams.set('sub', cfg.subtitle);
+    return url.toString();
+  }
+
+  /* ===================================================
+     ROLE-SPECIFIC CONTENT (MATCHING REFERENCE SITE)
+  =================================================== */
+  function getRoleData(role, rawName, dept) {
+    const name = rawName.trim();
+    const deptText =
+      !dept || dept === 'ALL BRANCHES' || dept === 'DIPLOMA – ALL BRANCHES'
+        ? 'ALL BRANCHES United'
+        : `${dept} & ALL BRANCHES United`;
+
+    if (role === 'lecturers') {
+      return {
+        cardClass: 'role-lecturers',
+        badge: 'Esteemed Educators • Polytechnic Faculty',
+        unity: `Polytechnic Wing Christmas Celebration 2026 • ${deptText}`,
+        greeting: name ? `Dear ${name}` : 'Dear Respected Faculty',
+        tagline: 'With heartfelt gratitude for your dedication and mentorship',
+        body:
+          'This Christmas, we pause to thank you for the wisdom, patience, and inspiration you share with every Diploma student at BVCITS. Please join your fellow lecturers and the campus family for a warm afternoon of carols, cake cutting, Secret Santa surprises, and festive fellowship.',
+        highlights: [
+          'Ceremonial Cake Cutting',
+          'Faculty Secret Santa Exchange',
+          'All-Department Fellowship & Treats',
+          'Dress Code: Festive Semi-Formal',
+        ],
+        signoff: 'Warmest season’s greetings to you and your loved ones — BVCITS Polytechnic Wing, Amalapuram',
+        rsvpRole: 'Lecturers & Faculty',
       };
-      const iconBindings = iconNames.map(name =>
-        `const ${name} = (props) => React.createElement('span', {...props, style:{display:'inline-flex',alignItems:'center',justifyContent:'center',lineHeight:1,fontSize:/\\bw-8\\b/.test(props.className || '') ? '30px' : undefined,...props.style}}, ${JSON.stringify(iconSymbols[name])});`
-      ).join('\n');
-      const transformed = Babel.transform(
-        `(() => {\nconst { useState, useEffect, useRef } = React;\n${iconBindings}\n${source}\nreturn App;\n})()`,
-        { presets: [['react', { runtime: 'classic' }]], sourceType: 'script' }
-      ).code;
-
-      const App = new Function('React', `return ${transformed.replace(/;\s*$/, '')}`)(React);
-      ReactDOM.createRoot(document.getElementById('root')).render(React.createElement(App));
     }
 
-    loadPreview().catch(error => {
-      document.body.innerHTML = `<pre style="color:white;background:#4d0f1a;padding:24px">${error.stack || error.message}</pre>`;
+    if (role === 'students') {
+      return {
+        cardClass: 'role-students',
+        badge: 'All Diploma Branches & Years • Campus Celebration',
+        unity: `Polytechnic Wing Christmas Celebration 2026 • ${deptText}`,
+        greeting: name ? `Hey ${name}!` : 'Dear BVCITS Stars!',
+        tagline: 'Get ready for the jolliest all-campus afternoon of the year',
+        body:
+          'Put away the assignments for a little while—it’s time to deck the halls! Polytechnic students from every Diploma branch and year are invited to celebrate Christmas 2026 together as one BVCITS family. We’ve lined up live music, exciting games, Christmas tree decorating, a fun Secret Santa gift exchange, a festive photo booth, and plenty of delicious holiday treats!',
+        highlights: [
+          'Dress Code: Red, Green & White Festive Attire',
+          'Music, Games & Photo Booth',
+          'Tree Decorating & Secret Santa',
+          'Festive Treats & Surprises',
+        ],
+        signoff: 'Can’t wait to see you there! — BVCITS Polytechnic Student Organizing Committee, Amalapuram',
+        rsvpRole: 'Students',
+      };
+    }
+
+    return {
+      cardClass: 'role-hod',
+      badge: 'Guest of Honor • Heads of Diploma Departments',
+      unity: `Polytechnic Wing Christmas Celebration 2026 • ${deptText}`,
+      greeting: name ? `Respected ${name}` : 'Respected Head of the Department',
+      tagline: 'Honoring your visionary leadership and constant guidance',
+      body:
+        'It is our privilege and delight to warmly invite you as our Guest of Honor to the BVCITS Polytechnic Christmas Celebration 2026. Your steady leadership inspires every lecturer and student across our Diploma branches. We would be truly honored if you graced the occasion to light the ceremonial candle and bless the gathering.',
+      highlights: [
+        'Ceremonial Candle & Tree Lighting',
+        'Guest of Honor Address & Blessing',
+        'Reserved Front-Row Seating',
+        'All-Campus Fellowship & Refreshments',
+      ],
+      signoff: 'With highest regards and warm Christmas wishes — Faculty & Students, BVCITS Polytechnic, Amalapuram',
+      rsvpRole: 'HODs',
+    };
+  }
+
+  function renderInvitationCard() {
+    const role = VALID_ROLES.includes(roleSelect.value) ? roleSelect.value : 'hod';
+    const data = getRoleData(role, nameInput.value, deptSelect.value);
+
+    invitationCard.className = `invitation-card ${data.cardClass}`;
+    document.getElementById('card-badge').textContent = data.badge;
+    document.getElementById('card-unity').textContent = data.unity;
+    document.getElementById('card-greeting').textContent = data.greeting;
+    document.getElementById('card-tagline').textContent = data.tagline;
+    document.getElementById('card-body').textContent = data.body;
+    document.getElementById('card-signoff').textContent = data.signoff;
+
+    document.getElementById('env-card-sub').textContent = 'BVCITS • ALL BRANCHES';
+    document.getElementById('env-card-name').textContent = data.greeting;
+
+    document.getElementById('ev-date').textContent = formatDate(cfg.date);
+    document.getElementById('ev-time').textContent = formatTime(cfg.time);
+    document.getElementById('ev-venue').textContent = cfg.venue;
+
+    const hGrid = document.getElementById('highlights-grid');
+    hGrid.replaceChildren();
+    data.highlights.forEach((txt) => {
+      const chip = document.createElement('div');
+      chip.className = 'highlight-chip';
+      const star = document.createElement('span');
+      star.className = 'h-star';
+      star.textContent = '✦';
+      const label = document.createElement('span');
+      label.textContent = txt;
+      chip.append(star, label);
+      hGrid.appendChild(chip);
     });
-  </script>
+
+    rsvpName.value = nameInput.value.trim();
+    rsvpDept.value = deptSelect.value;
+    rsvpRole.value = data.rsvpRole;
+  }
+
+  /* ===================================================
+     TWO-STAGE REVEAL: ENVELOPE -> MAGIC TREE -> CARD
+  =================================================== */
+  let revealing = false;
+
+  function validateFormState() {
+    getInviteBtn.disabled = !deptSelect.value || !roleSelect.value;
+  }
+
+  deptSelect.addEventListener('change', validateFormState);
+  roleSelect.addEventListener('change', validateFormState);
+
+  function startRevealFlow() {
+    if (revealing) return;
+    if (!deptSelect.value || !roleSelect.value) {
+      showToast('Please select Diploma branch and role');
+      return;
+    }
+    revealing = true;
+    renderInvitationCard();
+
+    entryView.hidden = true;
+    cardView.hidden = true;
+    envelopeView.hidden = false;
+    envelopeEl.classList.remove('opening');
+    window.scrollTo({ top: 0, behavior: 'instant' });
+
+    // Trigger 3D wax-seal envelope unseal
+    setTimeout(() => {
+      envelopeEl.classList.add('opening');
+    }, 260);
+
+    // Stage 2: Magic Christmas Tree Constellation overlay (2.35s)
+    setTimeout(() => {
+      envelopeView.hidden = true;
+      magicSky.hidden = false;
+      magicSky.classList.remove('fade-out');
+
+      setTimeout(() => {
+        magicSky.classList.add('fade-out');
+        setTimeout(() => {
+          magicSky.hidden = true;
+          cardView.hidden = false;
+          revealing = false;
+        }, 550);
+      }, 2200);
+    }, 1650);
+  }
+
+  getInviteBtn.addEventListener('click', startRevealFlow);
+  nameInput.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      startRevealFlow();
+    }
+  });
+
+  backBtn.addEventListener('click', () => {
+    cardView.hidden = true;
+    envelopeView.hidden = true;
+    magicSky.hidden = true;
+    entryView.hidden = false;
+    revealing = false;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  /* ===================================================
+     COUNTDOWN TIMER
+  =================================================== */
+  /* ===================================================
+     COUNTDOWN TIMER + CHRISTMAS CELEBRATION ALERT
+  =================================================== */
+  const celebModal = document.getElementById('celebration-alert');
+  const celebVenueEl = document.getElementById('celeb-venue');
+  const celebMusicBtn = document.getElementById('celeb-music-btn');
+  const celebAudioNote = document.getElementById('celeb-audio-note');
+  let celebrationTriggeredFor = '';
+
+  async function tryAutoPlayChristmasMusic() {
+    try {
+      if (!ensureAudioReady()) return false;
+      if (audioCtx.state === 'suspended') {
+        await audioCtx.resume();
+      }
+      if (audioCtx.state !== 'running') {
+        if (celebAudioNote) celebAudioNote.hidden = false;
+        return false;
+      }
+      if (!musicPlaying) {
+        musicPlaying = true;
+        const now = audioCtx.currentTime;
+        masterGain.gain.cancelScheduledValues(now);
+        masterGain.gain.setValueAtTime(0.0001, now);
+        masterGain.gain.linearRampToValueAtTime(0.8, now + 0.12);
+        musicToggle.setAttribute('aria-pressed', 'true');
+        musicToggle.classList.add('active');
+        musicIcon.textContent = '♫';
+        musicLabel.textContent = 'Music On';
+        loopMusic();
+      }
+      if (celebAudioNote) celebAudioNote.hidden = true;
+      return true;
+    } catch {
+      if (celebAudioNote) celebAudioNote.hidden = false;
+      return false;
+    }
+  }
+
+  function triggerCelebrationAlert(isTest = false) {
+    const key = isTest ? 'test' : `${cfg.date}_${cfg.time}`;
+    if (!isTest && celebrationTriggeredFor === key) return;
+    celebrationTriggeredFor = key;
+
+    if (celebVenueEl) celebVenueEl.textContent = cfg.venue;
+    if (celebModal) celebModal.hidden = false;
+    document.body.style.overflow = 'hidden';
+
+    // Festive golden sparkle burst across the screen
+    for (let i = 0; i < 40; i++) {
+      sparks.push({
+        x: window.innerWidth * (0.2 + Math.random() * 0.6),
+        y: window.innerHeight * (0.25 + Math.random() * 0.45),
+        vx: (Math.random() - 0.5) * 4.5,
+        vy: (Math.random() - 0.5) * 4.5 - 1.5,
+        r: 2 + Math.random() * 2.8,
+        life: 1.2,
+        color: i % 3 === 0 ? '#ef476f' : i % 3 === 1 ? '#06d6a0' : '#f8e3a3',
+      });
+    }
+
+    // Attempt automatic Jingle Bells Christmas music
+    tryAutoPlayChristmasMusic();
+    showToast('🎄 Merry Christmas! Celebration has begun!');
+  }
+
+  document.querySelectorAll('[data-close-celeb]').forEach((el) => {
+    el.addEventListener('click', () => {
+      if (celebModal) celebModal.hidden = true;
+      document.body.style.overflow = '';
+    });
+  });
+
+  celebMusicBtn?.addEventListener('click', async () => {
+    const ok = await tryAutoPlayChristmasMusic();
+    if (ok) {
+      showToast('♫ Playing Jingle Bells — Merry Christmas!');
+      celebMusicBtn.textContent = '♫ Music Playing!';
+    }
+  });
+
+  function updateCountdown() {
+    const diff = getEventDateTime().getTime() - Date.now();
+    const heading = document.getElementById('countdown-heading');
+    if (diff <= 0) {
+      heading.textContent =
+        Math.abs(diff) < 12 * 3600 * 1000
+          ? 'CELEBRATION IS HAPPENING TODAY!'
+          : 'THANK YOU FOR CELEBRATING!';
+      document.getElementById('cd-days').textContent = '00';
+      document.getElementById('cd-hours').textContent = '00';
+      document.getElementById('cd-mins').textContent = '00';
+      document.getElementById('cd-secs').textContent = '00';
+      triggerCelebrationAlert(false);
+      return;
+    }
+    heading.textContent = 'COUNTDOWN TO CELEBRATION';
+    document.getElementById('cd-days').textContent = pad(Math.floor(diff / 86400000));
+    document.getElementById('cd-hours').textContent = pad(Math.floor((diff / 3600000) % 24));
+    document.getElementById('cd-mins').textContent = pad(Math.floor((diff / 60000) % 60));
+    document.getElementById('cd-secs').textContent = pad(Math.floor((diff / 1000) % 60));
+  }
+  setInterval(updateCountdown, 1000);
+
+  /* ===================================================
+     CALENDAR (.ics), SHARE & PRINT
+  =================================================== */
+  function toICSDate(dt) {
+    return (
+      dt.getFullYear().toString() +
+      pad(dt.getMonth() + 1) +
+      pad(dt.getDate()) +
+      'T' +
+      pad(dt.getHours()) +
+      pad(dt.getMinutes()) +
+      '00'
+    );
+  }
+
+  document.getElementById('add-calendar-btn')?.addEventListener('click', () => {
+    const start = getEventDateTime();
+    const end = new Date(start.getTime() + 2.5 * 3600 * 1000);
+    const ics = [
+      'BEGIN:VCALENDAR',
+      'VERSION:2.0',
+      'PRODID:-//BVCITS Polytechnic//Christmas 2026//EN',
+      'BEGIN:VEVENT',
+      `UID:bvcits-poly-xmas-${Date.now()}@bvcits`,
+      `DTSTAMP:${toICSDate(new Date())}`,
+      `DTSTART:${toICSDate(start)}`,
+      `DTEND:${toICSDate(end)}`,
+      'SUMMARY:BVCITS Polytechnic Christmas Celebration 2026',
+      `LOCATION:${cfg.venue.replace(/,/g, '\\,')}`,
+      'DESCRIPTION:BVCITS Polytechnic Wing Christmas Celebration 2026.',
+      'END:VEVENT',
+      'END:VCALENDAR',
+    ].join('\r\n');
+    const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'BVCITS-Polytechnic-Christmas-2026.ics';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(a.href);
+    showToast('Calendar invite downloaded');
+  });
+
+  document.getElementById('print-btn')?.addEventListener('click', () => window.print());
+
+  async function copyText(text, msg) {
+    try {
+      await navigator.clipboard.writeText(text);
+      showToast(msg);
+    } catch {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(msg);
+      } catch {
+        showToast('Copy from address bar');
+      }
+      ta.remove();
+    }
+  }
+
+  document.getElementById('copy-share-btn')?.addEventListener('click', () => {
+    copyText(buildShareUrl(), 'Shareable invite link copied!');
+  });
+
+  document.querySelectorAll('[data-copy-role]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const r = btn.getAttribute('data-copy-role');
+      copyText(buildShareUrl(r), `Direct link copied for ${r.toUpperCase()}!`);
+    });
+  });
+
+  /* ===================================================
+     MODALS (RSVP & ADMIN)
+  =================================================== */
+  function openModal(modal) {
+    modal.hidden = false;
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal(modal) {
+    modal.hidden = true;
+    document.body.style.overflow = '';
+  }
+
+  document.querySelectorAll('[data-close-modal]').forEach((el) => {
+    el.addEventListener('click', () => {
+      const m = el.closest('.modal');
+      if (m) closeModal(m);
+    });
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      if (!rsvpModal.hidden) closeModal(rsvpModal);
+      if (celebModal && !celebModal.hidden) {
+        celebModal.hidden = true;
+        document.body.style.overflow = '';
+      }
+    }
+  });
+
+  document.getElementById('rsvp-open-btn')?.addEventListener('click', () => {
+    rsvpForm.hidden = false;
+    rsvpSuccess.hidden = true;
+    openModal(rsvpModal);
+  });
+
+  rsvpForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const attendance =
+      rsvpForm.querySelector('input[name="attendance"]:checked')?.value || 'Gladly Attending';
+    const note = rsvpMessage.value.trim();
+    const entry = {
+      name: rsvpName.value.trim(),
+      branch: rsvpDept.value.trim(),
+      role: rsvpRole.value,
+      attendance,
+      message: note,
+      submittedAt: new Date().toLocaleString('en-IN', {
+        day: '2-digit',
+        month: 'short',
+        hour: 'numeric',
+        minute: '2-digit',
+        hour12: true,
+      }),
+    };
+    try {
+      const existing = JSON.parse(localStorage.getItem(RSVP_KEY) || '[]');
+      existing.unshift(entry);
+      localStorage.setItem(RSVP_KEY, JSON.stringify(existing));
+    } catch {
+      // Ignore storage error
+    }
+
+    // Persist to server disk storage (data/store.json) when running on Node server
+    if (!IS_STATIC_HOST) {
+      fetch('/api/rsvps', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(entry),
+      }).catch(() => {
+        // Offline fallback already saved to localStorage above
+      });
+    }
+
+    const who = [entry.name, entry.role, entry.branch].filter(Boolean).join(' • ');
+    rsvpSummary.textContent = note ? `${who} — ${attendance}: “${note}”` : `${who} — ${attendance}.`;
+    rsvpForm.hidden = true;
+    rsvpSuccess.hidden = false;
+  });
+
+  copyRsvpBtn.addEventListener('click', () => {
+    const attendance =
+      rsvpForm.querySelector('input[name="attendance"]:checked')?.value || 'Gladly Attending';
+    const lines = [
+      'BVCITS Polytechnic Christmas Celebration 2026 — RSVP',
+      `From: ${[rsvpName.value.trim(), rsvpRole.value].filter(Boolean).join(' — ')}`,
+      `Department: ${rsvpDept.value.trim()}`,
+      `Status: ${attendance}`,
+    ];
+    if (rsvpMessage.value.trim()) lines.push(`Message: ${rsvpMessage.value.trim()}`);
+    copyText(lines.join('\n'), 'RSVP copied for WhatsApp!');
+  });
+
+  /* ===================================================
+     TOAST
+  =================================================== */
+  let toastTimer = null;
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2600);
+  }
+
+  /* ===================================================
+     JINGLE BELLS MUSIC BOX (WEB AUDIO API — FIXED)
+  =================================================== */
+  let masterGain = null;
+  let activeOscs = [];
+
+  // Full classic Jingle Bells chorus with gentle harmony bass (freq, duration, optional bassFreq)
+  const JINGLE = [
+    // "Jingle bells, jingle bells, jingle all the way"
+    [659.25, 0.22, 261.63], [659.25, 0.22, 0], [659.25, 0.44, 329.63],
+    [659.25, 0.22, 261.63], [659.25, 0.22, 0], [659.25, 0.44, 329.63],
+    [659.25, 0.22, 261.63], [783.99, 0.22, 0], [523.25, 0.32, 329.63], [587.33, 0.14, 0], [659.25, 0.82, 261.63],
+    // "Oh what fun it is to ride in a one-horse open sleigh"
+    [698.46, 0.22, 349.23], [698.46, 0.22, 0], [698.46, 0.32, 349.23], [698.46, 0.14, 0],
+    [698.46, 0.22, 261.63], [659.25, 0.22, 0], [659.25, 0.22, 329.63], [659.25, 0.12, 0], [659.25, 0.12, 0],
+    [659.25, 0.22, 293.66], [587.33, 0.22, 0], [587.33, 0.22, 293.66], [659.25, 0.22, 0],
+    [587.33, 0.44, 392.0], [783.99, 0.48, 392.0],
+    // Second phrase (resolves warmly to C)
+    [659.25, 0.22, 261.63], [659.25, 0.22, 0], [659.25, 0.44, 329.63],
+    [659.25, 0.22, 261.63], [659.25, 0.22, 0], [659.25, 0.44, 329.63],
+    [659.25, 0.22, 261.63], [783.99, 0.22, 0], [523.25, 0.32, 329.63], [587.33, 0.14, 0], [659.25, 0.82, 261.63],
+    [698.46, 0.22, 349.23], [698.46, 0.22, 0], [698.46, 0.32, 349.23], [698.46, 0.14, 0],
+    [698.46, 0.22, 261.63], [659.25, 0.22, 0], [659.25, 0.22, 329.63], [659.25, 0.12, 0], [659.25, 0.12, 0],
+    [783.99, 0.22, 392.0], [783.99, 0.22, 0], [698.46, 0.22, 392.0], [587.33, 0.22, 0],
+    [523.25, 0.9, 261.63],
+  ];
+
+  function ensureAudioReady() {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return false;
+    if (!audioCtx) {
+      audioCtx = new AudioCtx();
+      masterGain = audioCtx.createGain();
+      masterGain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+      masterGain.connect(audioCtx.destination);
+    }
+    return true;
+  }
+
+  function stopAllNotes() {
+    clearTimeout(musicTimer);
+    musicTimer = null;
+    if (masterGain && audioCtx) {
+      const now = audioCtx.currentTime;
+      masterGain.gain.cancelScheduledValues(now);
+      masterGain.gain.setValueAtTime(Math.max(0.0001, masterGain.gain.value), now);
+      masterGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.08);
+    }
+    const toStop = activeOscs;
+    activeOscs = [];
+    toStop.forEach((osc) => {
+      try {
+        osc.stop(audioCtx ? audioCtx.currentTime + 0.1 : 0);
+      } catch {
+        // Already stopped
+      }
+    });
+  }
+
+  function playBell(freq, start, dur, vol = 0.22) {
+    if (!audioCtx || !masterGain) return;
+    const osc = audioCtx.createOscillator();
+    const overtone = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    const oGain = audioCtx.createGain();
+
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(freq, start);
+    overtone.type = 'triangle';
+    overtone.frequency.setValueAtTime(freq * 2, start);
+    oGain.gain.setValueAtTime(0.14, start);
+
+    gain.gain.setValueAtTime(0.0001, start);
+    gain.gain.linearRampToValueAtTime(vol, start + 0.014);
+    gain.gain.exponentialRampToValueAtTime(0.0001, start + dur + 0.45);
+
+    osc.connect(gain);
+    overtone.connect(oGain);
+    oGain.connect(gain);
+    gain.connect(masterGain);
+
+    osc.start(start);
+    overtone.start(start);
+    const stopAt = start + dur + 0.48;
+    osc.stop(stopAt);
+    overtone.stop(stopAt);
+
+    activeOscs.push(osc, overtone);
+    osc.onended = () => {
+      activeOscs = activeOscs.filter((n) => n !== osc && n !== overtone);
+    };
+  }
+
+  function loopMusic() {
+    if (!musicPlaying || !audioCtx || !masterGain) return;
+    let t = audioCtx.currentTime + 0.06;
+    for (const [f, d, bass] of JINGLE) {
+      playBell(f, t, d, 0.26);
+      if (bass) playBell(bass, t, d * 1.4, 0.085);
+      t += d + 0.04;
+    }
+    const waitMs = Math.max(400, (t - audioCtx.currentTime + 0.85) * 1000);
+    musicTimer = setTimeout(loopMusic, waitMs);
+  }
+
+  musicToggle.addEventListener('click', async () => {
+    try {
+      if (!ensureAudioReady()) {
+        showToast('Audio not supported in this browser');
+        return;
+      }
+
+      if (!musicPlaying) {
+        if (audioCtx.state === 'suspended') {
+          await audioCtx.resume();
+        }
+        musicPlaying = true;
+        const now = audioCtx.currentTime;
+        masterGain.gain.cancelScheduledValues(now);
+        masterGain.gain.setValueAtTime(0.0001, now);
+        masterGain.gain.linearRampToValueAtTime(0.8, now + 0.12);
+
+        musicToggle.setAttribute('aria-pressed', 'true');
+        musicToggle.classList.add('active');
+        musicIcon.textContent = '♫';
+        musicLabel.textContent = 'Music On';
+        loopMusic();
+        showToast('Playing Jingle Bells');
+      } else {
+        musicPlaying = false;
+        stopAllNotes();
+        musicToggle.setAttribute('aria-pressed', 'false');
+        musicToggle.classList.remove('active');
+        musicIcon.textContent = '🔇';
+        musicLabel.textContent = 'Music Off';
+        showToast('Music muted');
+      }
+    } catch {
+      musicPlaying = false;
+      stopAllNotes();
+      musicToggle.setAttribute('aria-pressed', 'false');
+      musicToggle.classList.remove('active');
+      musicIcon.textContent = '🔇';
+      musicLabel.textContent = 'Music Off';
+      showToast('Click again to enable audio');
+    }
+  });
+
+  /* ===================================================
+     SNOWFALL + MOTION TRACKING + STARDUST TRAIL
+  =================================================== */
+  const snowCanvas = document.getElementById('snow-canvas');
+  const snowCtx = snowCanvas.getContext('2d');
+  const dustCanvas = document.getElementById('stardust-canvas');
+  const dustCtx = dustCanvas.getContext('2d');
+
+  let flakes = [];
+  let sparks = [];
+
+  function resizeCanvases() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    [
+      [snowCanvas, snowCtx],
+      [dustCanvas, dustCtx],
+    ].forEach(([c, ctx]) => {
+      c.width = window.innerWidth * dpr;
+      c.height = window.innerHeight * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    });
+  }
+
+  /* ===================================================
+     CLEAN LAYERED SNOWFALL & 3D MOTION
+  =================================================== */
+  function createFlakes() {
+    const count = Math.min(82, Math.floor(window.innerWidth / 15));
+    flakes = Array.from({ length: count }, () => ({
+      x: Math.random() * window.innerWidth,
+      y: Math.random() * window.innerHeight,
+      r: Math.random() * 2.5 + 0.8,
+      vy: Math.random() * 0.72 + 0.3,
+      vx: Math.random() * 0.5 - 0.25,
+      phase: Math.random() * Math.PI * 2,
+      alpha: Math.random() * 0.55 + 0.22,
+      gold: Math.random() < 0.24,
+    }));
+  }
+
+  function spawnSpark(x, y) {
+    const colors = ['#fff3c4', '#f8e3a3', '#d4af37', '#ef476f', '#06d6a0'];
+    sparks.push({
+      x: x + (Math.random() - 0.5) * 10,
+      y: y + (Math.random() - 0.5) * 10,
+      vx: (Math.random() - 0.5) * 1.1,
+      vy: -Math.random() * 0.8 - 0.2,
+      r: Math.random() * 2.5 + 0.9,
+      life: 1,
+      color: colors[Math.floor(Math.random() * colors.length)],
+    });
+  }
+
+  function onPointerMove(x, y) {
+    if (!motionEnabled) return;
+    targetNX = (x / Math.max(1, window.innerWidth)) * 2 - 1;
+    targetNY = (y / Math.max(1, window.innerHeight)) * 2 - 1;
+    if (lastPX !== null) {
+      snowWind = Math.max(-2.6, Math.min(2.6, (x - lastPX) * 0.1));
+    }
+    lastPX = x;
+    const now = performance.now();
+    if (now - lastSparkTime > 26) {
+      spawnSpark(x, y);
+      lastSparkTime = now;
+    }
+  }
+
+  window.addEventListener('pointermove', (e) => onPointerMove(e.clientX, e.clientY), { passive: true });
+  window.addEventListener(
+    'touchmove',
+    (e) => {
+      if (e.touches && e.touches[0]) onPointerMove(e.touches[0].clientX, e.touches[0].clientY);
+    },
+    { passive: true }
+  );
+
+  // Gyroscope tilt snow + motion on phones
+  window.addEventListener(
+    'deviceorientation',
+    (e) => {
+      if (!motionEnabled || e.gamma === null || e.beta === null) return;
+      targetNX = Math.max(-1, Math.min(1, e.gamma / 28));
+      targetNY = Math.max(-1, Math.min(1, (e.beta - 35) / 28));
+      snowWind = Math.max(-2.8, Math.min(2.8, e.gamma * 0.1));
+    },
+    { passive: true }
+  );
+
+  // 3D magnetic tilt + moving gold foil sheen on invitation card
+  invitationCard.addEventListener('pointerenter', () => {
+    if (motionEnabled) invitationCard.classList.add('tilt-active');
+  });
+  invitationCard.addEventListener('pointermove', (e) => {
+    if (!motionEnabled) return;
+    const r = invitationCard.getBoundingClientRect();
+    const px = (e.clientX - r.left) / Math.max(1, r.width);
+    const py = (e.clientY - r.top) / Math.max(1, r.height);
+    invitationCard.style.setProperty('--gx', `${(px * 100).toFixed(1)}%`);
+    invitationCard.style.setProperty('--gy', `${(py * 100).toFixed(1)}%`);
+    invitationCard.style.transform = `perspective(1100px) rotateX(${((0.5 - py) * 5).toFixed(2)}deg) rotateY(${((px - 0.5) * 6).toFixed(2)}deg)`;
+  });
+  invitationCard.addEventListener('pointerleave', () => {
+    invitationCard.classList.remove('tilt-active');
+    invitationCard.style.transform = '';
+  });
+
+  /* ===================================================
+     ROAMING SANTA (AROUND PAGE + GYRO + SLIP & FALL)
+  =================================================== */
+  const santaWalker = document.getElementById('santa-walker');
+  const santaBubble = document.getElementById('santa-bubble');
+  let santaState = 'walk'; // walk | slip | fall | stand
+  let santaStateTimer = 0;
+  let santaWalkCooldown = 360; // frames before next slip (~6s)
+  let santaProgress = 0; // 0..1 around perimeter path
+  let santaX = 80;
+  let santaY = Math.max(120, window.innerHeight - 122);
+  let santaFacing = 1; // 1 = right, -1 = left
+  let santaTilt = 0;
+
+  function setSantaBubble(text) {
+    if (!santaBubble) return;
+    if (!text) {
+      santaBubble.hidden = true;
+      return;
+    }
+    santaBubble.textContent = text;
+    santaBubble.hidden = false;
+  }
+
+  function spawnSnowPuff(x, y) {
+    for (let i = 0; i < 16; i++) {
+      const ang = Math.random() * Math.PI * 2;
+      const spd = 1 + Math.random() * 2.8;
+      sparks.push({
+        x: x + (Math.random() - 0.5) * 26,
+        y: y + (Math.random() - 0.5) * 16,
+        vx: Math.cos(ang) * spd,
+        vy: Math.sin(ang) * spd - 0.8,
+        r: 2.2 + Math.random() * 2.6,
+        life: 1,
+        color: i % 3 === 0 ? '#f8e3a3' : '#fffaf0',
+      });
+    }
+  }
+
+  function triggerSantaSlip() {
+    if (!santaWalker || santaState !== 'walk') return;
+    santaState = 'slip';
+    santaStateTimer = 30; // ~0.5s
+    santaWalker.classList.remove('state-fall', 'state-stand');
+    santaWalker.classList.add('state-slip');
+    setSantaBubble('Whoaa!');
+  }
+
+  // Trigger fun slip if user clicks near Santa
+  window.addEventListener('pointerdown', (e) => {
+    if (!santaWalker || santaState !== 'walk') return;
+    const dx = e.clientX - (santaX + 48);
+    const dy = e.clientY - (santaY + 56);
+    if (dx * dx + dy * dy < 68 * 68) {
+      triggerSantaSlip();
+    }
+  });
+
+  function updateSanta(vw, vh) {
+    if (!santaWalker) return;
+    const padX = 24;
+    const padTop = 58;
+    const padBottom = 118;
+    const minX = padX;
+    const maxX = Math.max(minX + 60, vw - 118);
+    const minY = padTop;
+    const maxY = Math.max(minY + 60, vh - padBottom);
+
+    if (santaState === 'walk') {
+      // Smooth perimeter patrol (bottom -> right -> top -> left -> bottom)
+      // Gyro tilt gently speeds up or slows down his walk!
+      const gyroBoost = motionEnabled ? motionNX * 0.00055 : 0;
+      santaProgress = (santaProgress + 0.00105 + Math.abs(gyroBoost) * 0.5) % 1;
+
+      let targetX = minX;
+      let targetY = maxY;
+      let edgeTilt = 0;
+
+      if (santaProgress < 0.34) {
+        // Bottom edge (left -> right)
+        const t = santaProgress / 0.34;
+        targetX = minX + (maxX - minX) * t;
+        targetY = maxY;
+        santaFacing = 1;
+        edgeTilt = 0;
+      } else if (santaProgress < 0.52) {
+        // Right edge (bottom -> top)
+        const t = (santaProgress - 0.34) / 0.18;
+        targetX = maxX;
+        targetY = maxY - (maxY - minY) * t;
+        santaFacing = -1;
+        edgeTilt = -10;
+      } else if (santaProgress < 0.84) {
+        // Top sky edge (right -> left)
+        const t = (santaProgress - 0.52) / 0.32;
+        targetX = maxX - (maxX - minX) * t;
+        targetY = minY;
+        santaFacing = -1;
+        edgeTilt = 0;
+      } else {
+        // Left edge (top -> bottom)
+        const t = (santaProgress - 0.84) / 0.16;
+        targetX = minX;
+        targetY = minY + (maxY - minY) * t;
+        santaFacing = 1;
+        edgeTilt = 10;
+      }
+
+      // Add lively gyro / pointer-responsive drift so Santa leans around the page
+      const gyroX = motionEnabled ? motionNX * 26 : 0;
+      const gyroY = motionEnabled ? motionNY * 18 : 0;
+      santaX += (targetX + gyroX - santaX) * 0.08;
+      santaY += (targetY + gyroY - santaY) * 0.08;
+      santaTilt += (edgeTilt + (motionEnabled ? motionNX * 8 : 0) - santaTilt) * 0.1;
+
+      // Occasional automatic slip & fall!
+      santaWalkCooldown -= 1;
+      if (santaWalkCooldown <= 0) {
+        triggerSantaSlip();
+      }
+      // Sharp tilt slip trigger on mobile gyroscope
+      if (motionEnabled && Math.abs(targetNX) > 0.86 && Math.random() < 0.025) {
+        triggerSantaSlip();
+      }
+    } else if (santaState === 'slip') {
+      santaStateTimer -= 1;
+      if (santaStateTimer <= 0) {
+        santaState = 'fall';
+        santaStateTimer = 85; // ~1.4s on ground
+        santaWalker.classList.remove('state-slip');
+        santaWalker.classList.add('state-fall');
+        setSantaBubble('Oops! ❄');
+        spawnSnowPuff(santaX + 48, santaY + 86);
+      }
+    } else if (santaState === 'fall') {
+      santaStateTimer -= 1;
+      if (santaStateTimer <= 0) {
+        santaState = 'stand';
+        santaStateTimer = 42; // ~0.7s hop up
+        santaWalker.classList.remove('state-fall');
+        santaWalker.classList.add('state-stand');
+        setSantaBubble('Ho Ho! 😊');
+      }
+    } else if (santaState === 'stand') {
+      santaStateTimer -= 1;
+      if (santaStateTimer <= 0) {
+        santaState = 'walk';
+        santaWalker.classList.remove('state-stand');
+        setSantaBubble('');
+        santaWalkCooldown = 340 + Math.floor(Math.random() * 200);
+      }
+    }
+
+    const clampedX = Math.max(8, Math.min(vw - 104, santaX));
+    const clampedY = Math.max(32, Math.min(vh - 110, santaY));
+    santaWalker.style.transform = `translate3d(${clampedX.toFixed(1)}px, ${clampedY.toFixed(1)}px, 0) scaleX(${santaFacing}) rotate(${santaTilt.toFixed(1)}deg)`;
+    // Keep speech bubble text upright even when Santa flips horizontally
+    if (santaBubble) {
+      santaBubble.style.transform = `translateX(-50%) scaleX(${santaFacing})`;
+    }
+  }
+
+  function renderLoops() {
+    motionNX += (targetNX - motionNX) * 0.08;
+    motionNY += (targetNY - motionNY) * 0.08;
+    snowWind *= 0.94;
+
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    snowCtx.clearRect(0, 0, vw, vh);
+
+    // Update roaming slip-and-fall Santa
+    updateSanta(vw, vh);
+
+    // Pure layered snowfall with gentle wind/tilt response
+    for (const f of flakes) {
+      f.y += f.vy;
+      f.phase += 0.012;
+      f.x += f.vx + Math.sin(f.phase) * 0.28 + (motionEnabled ? snowWind * (f.r * 0.42) : 0);
+      if (f.y > vh + 8) { f.y = -8; f.x = Math.random() * vw; }
+      if (f.x > vw + 8) f.x = -8;
+      if (f.x < -8) f.x = vw + 8;
+
+      snowCtx.beginPath();
+      snowCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+      snowCtx.fillStyle = f.gold
+        ? `rgba(248, 227, 163, ${f.alpha})`
+        : `rgba(255, 250, 240, ${f.alpha})`;
+      snowCtx.fill();
+    }
+
+    // Cursor stardust trail
+    dustCtx.clearRect(0, 0, vw, vh);
+    sparks = sparks.filter((s) => s.life > 0);
+    for (const s of sparks) {
+      s.x += s.vx;
+      s.y += s.vy;
+      s.life -= 0.022;
+      dustCtx.save();
+      dustCtx.globalAlpha = Math.max(0, s.life);
+      dustCtx.fillStyle = s.color;
+      dustCtx.beginPath();
+      dustCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+      dustCtx.fill();
+      dustCtx.restore();
+    }
+
+    // Subtle 3D tilt on envelope while visible
+    if (motionEnabled && !envelopeView.hidden) {
+      envelopeEl.style.transform = `perspective(1200px) rotateX(${(-motionNY * 8).toFixed(2)}deg) rotateY(${(motionNX * 10).toFixed(2)}deg)`;
+    }
+
+    requestAnimationFrame(renderLoops);
+  }
+
+  motionToggle.addEventListener('click', async () => {
+    motionEnabled = !motionEnabled;
+
+    // Request iOS 13+ gyroscope permission cleanly on user gesture
+    if (
+      motionEnabled &&
+      typeof DeviceOrientationEvent !== 'undefined' &&
+      typeof DeviceOrientationEvent.requestPermission === 'function'
+    ) {
+      try {
+        await DeviceOrientationEvent.requestPermission();
+      } catch {
+        // Still allow pointer/touch motion even if gyro permission declined
+      }
+    }
+
+    document.body.classList.toggle('motion-on', motionEnabled);
+    motionToggle.classList.toggle('active', motionEnabled);
+    motionToggle.setAttribute('aria-pressed', String(motionEnabled));
+    if (!motionEnabled) {
+      invitationCard.classList.remove('tilt-active');
+      invitationCard.style.transform = '';
+      envelopeEl.style.transform = '';
+      snowWind = 0;
+      showToast('Motion tracking paused');
+    } else {
+      showToast('Motion tracking enabled');
+    }
+  });
+
+  // Unlock Web Audio gracefully on first iOS/Android tap
+  function unlockAudioOnce() {
+    if (audioCtx && audioCtx.state === 'suspended') {
+      audioCtx.resume().catch(() => {});
+    }
+    window.removeEventListener('touchstart', unlockAudioOnce);
+    window.removeEventListener('pointerdown', unlockAudioOnce);
+  }
+  window.addEventListener('touchstart', unlockAudioOnce, { passive: true, once: true });
+  window.addEventListener('pointerdown', unlockAudioOnce, { passive: true, once: true });
+
+  /* ===================================================
+     INIT (HANDLE DIRECT ?guest= LINKS)
+  =================================================== */
+  const params = new URLSearchParams(window.location.search);
+  if (params.has('name')) nameInput.value = params.get('name') || '';
+  deptSelect.value = 'ALL BRANCHES';
+  if (params.has('guest') && VALID_ROLES.includes(params.get('guest'))) {
+    roleSelect.value = params.get('guest');
+  }
+
+  const entrySubtitleEl = document.getElementById('entry-subtitle');
+  if (entrySubtitleEl && cfg.subtitle) {
+    entrySubtitleEl.textContent = cfg.subtitle;
+  }
+
+  // Pull live saved settings from server disk storage (skipped on static GitHub Pages)
+  if (!IS_STATIC_HOST) {
+    fetch('/api/settings', { cache: 'no-store' })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((srvCfg) => {
+        if (!srvCfg) return;
+        const urlP = new URLSearchParams(window.location.search);
+        cfg = {
+          ...DEFAULT_CFG,
+          ...srvCfg,
+          ...(urlP.has('d') ? { date: urlP.get('d') } : {}),
+          ...(urlP.has('t') ? { time: urlP.get('t') } : {}),
+          ...(urlP.has('v') ? { venue: urlP.get('v') } : {}),
+          ...(urlP.has('sub') ? { subtitle: urlP.get('sub') } : {}),
+        };
+        if (entrySubtitleEl && cfg.subtitle) entrySubtitleEl.textContent = cfg.subtitle;
+        updateCountdown();
+        if (!cardView.hidden) renderInvitationCard();
+      })
+      .catch(() => {
+        // Static/offline mode uses localStorage / URL params seamlessly
+      });
+  }
+
+  validateFormState();
+  updateCountdown();
+  resizeCanvases();
+  createFlakes();
+  renderLoops();
+
+  window.addEventListener('resize', () => {
+    resizeCanvases();
+    createFlakes();
+  });
+
+  // If opened via direct personalized link, jump straight to rendered card
+  if (params.has('guest') && VALID_ROLES.includes(params.get('guest'))) {
+    renderInvitationCard();
+    entryView.hidden = true;
+    cardView.hidden = false;
+  }
+
+  // Test the countdown-complete Christmas celebration alert immediately
+  if (params.get('testAlert') === '1') {
+    setTimeout(() => triggerCelebrationAlert(true), 350);
+  }
+})();
+
+</script>
 </body>
 </html>
