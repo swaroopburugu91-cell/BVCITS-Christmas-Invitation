@@ -1,6 +1,6 @@
-# BVCITS Christmas Invitation
+# Bonam Venkata Chalamayya Institute of Technology & Science Christmas Invitation
 
-Static GitHub Pages site for the BVCITS Christmas Celebration 2026 invitation.
+Static GitHub Pages site for the Bonam Venkata Chalamayya Institute of Technology & Science Christmas Celebration 2026 invitation.
 
 The public page loads React, Babel, and Tailwind from CDNs, so visitors need an
 internet connection. Event settings are read from the Cloudflare Worker and are

@@ -1,6 +1,6 @@
 const DEFAULT_EVENT = {
   isoDateTime: '2026-12-22T14:00',
-  venue: 'BVCITS Main Auditorium / Campus Grounds, Amalapuram'
+  venue: 'Bonam Venkata Chalamayya Institute of Technology & Science Main Auditorium / Campus Grounds, Amalapuram'
 };
 
 const SESSION_TTL_SECONDS = 8 * 60 * 60;

@@ -18,9 +18,10 @@ import {
 } from 'lucide-react';
 
 // ---------- Default Event Configuration ----------
+const INSTITUTE_NAME = 'Bonam Venkata Chalamayya Institute of Technology & Science';
 const DEFAULT_EVENT = {
   isoDateTime: '2026-12-22T14:00',
-  venue: 'BVCITS Main Auditorium / Campus Grounds, Amalapuram'
+  venue: `${INSTITUTE_NAME} Main Auditorium / Campus Grounds, Amalapuram`
 };
 
 const DEPARTMENTS = [
@@ -53,7 +54,7 @@ const ROLE_DATA = {
     cta: 'Open HOD Invite',
     greeting: (name) => (name ? `Respected ${name}` : 'Respected Head of the Department'),
     subtitle: 'We humbly request the honor of your gracious presence',
-    body: 'Your visionary leadership, constant encouragement, and unwavering dedication have united and guided our entire BVCITS campus to remarkable heights this year. Across every department, we would be deeply honored to welcome you as our Guest of Honor to light the ceremonial Christmas candle, inaugurate the college-wide festivities, and bless all our faculty and students with your inspiring words.',
+    body: `Your visionary leadership, constant encouragement, and unwavering dedication have united and guided our entire ${INSTITUTE_NAME} campus to remarkable heights this year. Across every department, we would be deeply honored to welcome you as our Guest of Honor to light the ceremonial Christmas candle, inaugurate the college-wide festivities, and bless all our faculty and students with your inspiring words.`,
     highlights: [
       'Ceremonial Candle & Tree Lighting',
       'Guest of Honor Address & Blessing',
@@ -61,9 +62,9 @@ const ROLE_DATA = {
       'All-Campus Fellowship & Refreshments'
     ],
     footerNote:
-      'With highest regards and warm Christmas wishes — Faculty & Students, BVCITS Amalapuram',
+      `With highest regards and warm Christmas wishes — Faculty & Students, ${INSTITUTE_NAME}, Amalapuram`,
     sharePrefix:
-      'Respected Sir/Madam, you are cordially invited as a Guest of Honor to the BVCITS College-Wide Christmas Celebration 2026 (All Departments) in Amalapuram!'
+      `Respected Sir/Madam, you are cordially invited as a Guest of Honor to the College-Wide Christmas Celebration 2026 at ${INSTITUTE_NAME} (All Departments), Amalapuram!`
   },
   faculty: {
     title: 'Lecturers & Faculty',
@@ -78,16 +79,16 @@ const ROLE_DATA = {
     cta: 'Open Faculty Invite',
     greeting: (name) => (name ? `Dear ${name}` : 'Dear Esteemed Faculty'),
     subtitle: 'Thank you for inspiring minds across our campus all year long',
-    body: 'This Christmas, the entire BVCITS family pauses to express our heartfelt gratitude for your mentorship, patience, and passion across all departments. Please join colleagues from every branch for an afternoon filled with warmth, laughter, cake cutting, our cheerful Secret Santa gift exchange, and delightful fellowship refreshments as we celebrate the season together!',
+    body: `This Christmas, the entire ${INSTITUTE_NAME} family pauses to express our heartfelt gratitude for your mentorship, patience, and passion across all departments. Please join colleagues from every branch for an afternoon filled with warmth, laughter, cake cutting, our cheerful Secret Santa gift exchange, and delightful fellowship refreshments as we celebrate the season together!`,
     highlights: [
       'Ceremonial Cake Cutting',
       'Faculty Secret Santa Exchange',
       'All-Department Fellowship & Treats',
       'Dress Code: Festive Semi-Formal'
     ],
-    footerNote: 'Warmest season’s greetings to you and your loved ones — BVCITS Amalapuram',
+    footerNote: `Warmest season’s greetings to you and your loved ones — ${INSTITUTE_NAME}, Amalapuram`,
     sharePrefix:
-      'Dear Faculty, you are warmly invited to the BVCITS College-Wide Christmas Celebration 2026 (All Departments) in Amalapuram!'
+      `Dear Faculty, you are warmly invited to the College-Wide Christmas Celebration 2026 at ${INSTITUTE_NAME} (All Departments), Amalapuram!`
   },
   student: {
     title: 'Students',
@@ -100,9 +101,9 @@ const ROLE_DATA = {
     shortDesc:
       'All Branches & Years — get ready for games, music, tree decorating, Secret Santa gifts, photo booth, and festive treats!',
     cta: 'Open Student Invite',
-    greeting: (name) => (name ? `Hey ${name}!` : 'Dear BVCITS Stars!'),
+    greeting: (name) => (name ? `Hey ${name}!` : 'Dear Students!'),
     subtitle: 'Get ready for the jolliest all-campus afternoon of the year',
-    body: 'Put away the assignments for a little while—it’s time to deck the halls! Students from every branch and year are invited to celebrate Christmas 2026 together as one BVCITS family. We’ve lined up live music, exciting games, Christmas tree decorating, a fun Secret Santa gift exchange, a festive photo booth, and plenty of delicious holiday treats!',
+    body: `Put away the assignments for a little while—it’s time to deck the halls! Students from every branch and year are invited to celebrate Christmas 2026 together as one ${INSTITUTE_NAME} family. We’ve lined up live music, exciting games, Christmas tree decorating, a fun Secret Santa gift exchange, a festive photo booth, and plenty of delicious holiday treats!`,
     highlights: [
       'Dress Code: Red, Green & White Festive Attire',
       'Music, Games & Photo Booth',
@@ -110,9 +111,9 @@ const ROLE_DATA = {
       'Festive Treats & Surprises'
     ],
     footerNote:
-      'Can’t wait to see you there! — BVCITS Student Organizing Committee, Amalapuram',
+      `Can’t wait to see you there! — ${INSTITUTE_NAME} Student Organizing Committee, Amalapuram`,
     sharePrefix:
-      'Hey everyone! Join us for the BVCITS College-Wide Christmas Celebration 2026 (All Departments) in Amalapuram — music, games, Secret Santa & treats!'
+      `Hey everyone! Join us for the College-Wide Christmas Celebration 2026 at ${INSTITUTE_NAME} (All Departments), Amalapuram — music, games, Secret Santa & treats!`
   }
 };
 
@@ -488,7 +489,7 @@ export default function App() {
       selectedDept && selectedDept !== 'ALL DEPARTMENTS'
         ? `\n🎓 Department: ${selectedDept}`
         : '\n🎓 Departments: ALL DEPARTMENTS';
-    const message = `${ROLE_DATA[currentRole].sharePrefix}\n\n📅 Date: ${fullDate}\n⏰ Time: ${displayTime}\n📍 Venue: ${eventConfig.venue}${deptLine}\n\nWith festive wishes, BVC Institute of Technology & Science (Autonomous), Amalapuram.`;
+    const message = `${ROLE_DATA[currentRole].sharePrefix}\n\n📅 Date: ${fullDate}\n⏰ Time: ${displayTime}\n📍 Venue: ${eventConfig.venue}${deptLine}\n\nWith festive wishes, ${INSTITUTE_NAME} (Autonomous), Amalapuram.`;
 
     const ta = document.createElement('textarea');
     ta.value = message;
@@ -948,7 +949,7 @@ export default function App() {
               </h1>
               <p className="mt-2 font-serif-title text-base sm:text-xl text-[#f8e3a3]/90 tracking-wide">
                 <span className="font-bold text-white">
-                  BVC Institute of Technology &amp; Science (Autonomous)
+                  {INSTITUTE_NAME} (Autonomous)
                 </span>{' '}
                 • Amalapuram
               </p>
@@ -1072,8 +1073,8 @@ export default function App() {
                   <span className="font-script text-2xl sm:text-3xl text-[#4d0f1a]">
                     Merry Christmas
                   </span>
-                  <span className="text-[11px] uppercase tracking-widest font-bold text-[#06261d]/80 mt-1">
-                    BVCITS • All Departments
+                    <span className="max-w-[250px] text-[9px] uppercase tracking-[0.08em] leading-tight text-center font-bold text-[#06261d]/80 mt-1">
+                    {INSTITUTE_NAME} • All Departments
                   </span>
                 </div>
                 <div className="wax-seal font-bold text-xl">🎄</div>
@@ -1107,8 +1108,8 @@ export default function App() {
                 >
                   {roleData.badgeText}
                 </span>
-                <p className="text-xs sm:text-sm uppercase tracking-[0.22em] text-[#f8e3a3]/80 font-medium mb-2">
-                  BVC Institute of Technology &amp; Science (Autonomous) • Amalapuram
+                <p className="text-[10px] sm:text-xs uppercase tracking-[0.1em] leading-relaxed text-[#f8e3a3]/80 font-medium mb-2">
+                  {INSTITUTE_NAME} (Autonomous) • Amalapuram
                 </p>
                 <p className="text-sm font-semibold text-white/90 mb-5">
                   {selectedDept && selectedDept !== 'ALL DEPARTMENTS'
