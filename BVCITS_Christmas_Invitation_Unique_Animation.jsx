@@ -242,7 +242,7 @@ function SnowCanvas() {
         <button
           type="button"
           onClick={enableTiltSnow}
-          className="fixed bottom-4 left-1/2 -translate-x-1/2 z-[51] rounded-full border border-[#f8e3a3]/50 bg-[#06261d]/90 px-4 py-2 text-xs font-semibold text-[#f8e3a3] shadow-lg backdrop-blur-md"
+          className="tilt-snow-control z-[51] rounded-full border border-[#f8e3a3]/50 bg-[#06261d]/90 px-4 py-2 text-xs font-semibold text-[#f8e3a3] shadow-lg backdrop-blur-md"
           aria-label="Enable gyroscope snowfall direction"
         >
           Enable Tilt Snow
@@ -614,6 +614,12 @@ export default function App() {
 
         .font-script { font-family: 'Great Vibes', cursive; }
         .font-serif-title { font-family: 'Playfair Display', serif; }
+        .tilt-snow-control {
+          position: fixed;
+          bottom: 1rem;
+          left: 50%;
+          transform: translateX(-50%);
+        }
         .responsive-title {
           font-size: clamp(2.35rem, 10.5vw, 3rem);
           line-height: 1.12;
@@ -862,6 +868,15 @@ export default function App() {
           36% { opacity: 1; transform: translate(28px, -67px) rotate(150deg); }
           48% { opacity: 1; transform: translate(82px, -18px) rotate(310deg); }
           51% { opacity: 0; transform: translate(112px, 42px) rotate(430deg); }
+        }
+        @media (max-width: 640px) {
+          .walking-santa-track { display: none; }
+          .tilt-snow-control {
+            top: calc(env(safe-area-inset-top, 0px) + 0.75rem);
+            bottom: auto;
+            left: 1rem;
+            transform: none;
+          }
         }
         @media (prefers-reduced-motion: reduce) {
           .walking-santa-track { display: none; }
