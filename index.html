@@ -20,7 +20,7 @@
       const response = await fetch('./BVCITS_Christmas_Invitation_Unique_Animation.jsx', { cache: 'no-cache' });
       if (!response.ok) throw new Error(`Preview source unavailable: ${response.status}`);
       let source = await response.text();
-      const sourceStart = source.indexOf('const DEFAULT_EVENT');
+      const sourceStart = source.indexOf('const INSTITUTE_NAME');
       source = sourceStart >= 0 ? source.slice(sourceStart) : source;
       source = source.replace(/export\s+default\s+function\s+App/, 'function App');
       if (source.startsWith('import ') || /\bimport\s/.test(source)) {
